@@ -1,7 +1,26 @@
 {
   "enabled": true,
-  "title": "تبلیغات و معرفی خدمات شما در معمار پلیر",
-  "subtitle": "برای درج تبلیغ کسب‌وکار یا کانال خود در این بخش، با ما در تماس باشید.",
-  "buttonText": "سفارش تبلیغ",
-  "link": "https://t.me/"
+  "link": "https://t.me/",
+  "i18n": {
+    "fa": {
+      "title": "تبلیغات در معمار پلیر",
+      "subtitle": "برای معرفی کسب‌وکار خود در این بخش تماس بگیرید.",
+      "buttonText": "سفارش تبلیغ"
+    },
+    "en": {
+      "title": "Advertise in MemarPlayer",
+      "subtitle": "Promote your brand or music channel right here.",
+      "buttonText": "Contact us"
+    },
+    "ar": {
+      "title": "أعلن في MemarPlayer",
+      "subtitle": "تواصل معنا لعرض إعلانك أو قناتك هنا.",
+      "buttonText": "تواصل معنا"
+    },
+    "de": {
+      "title": "Werbung im MemarPlayer",
+      "subtitle": "Präsentieren Sie Ihre Marke direkt hier.",
+      "buttonText": "Kontakt"
+    }
+  }
 }
