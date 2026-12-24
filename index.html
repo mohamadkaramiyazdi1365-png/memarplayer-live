@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>دانلود MemarPlayer | موزیک پلیر هوشمند</title>
+  <meta name="description" content="دانلود مستقیم آخرین نسخه رسمی MemarPlayer (معماری‌شده با دستیار صوتی آناهیتا) برای اندروید">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MemarPlayer — دانلود مستقیم آخرین نسخه">
+  <meta property="og:description" content="موزیک پلیر هوشمند با دستیار صوتی آناهیتا • دانلود مستقیم نسخه رسمی اندروید">
+  <meta name="theme-color" content="#0d0e1a">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      min-height:100vh;display:flex;align-items:center;justify-content:center;
+      background:radial-gradient(circle at top,#1c1e38 0%,#0b0c16 65%);
+      color:#f4f5f8;font-family:Vazirmatn,Tahoma,system-ui,-apple-system,sans-serif;
+      padding:20px;line-height:1.7;
+    }
+    .card{
+      width:100%;max-width:420px;background:rgba(20,22,40,.92);
+      border:1px solid rgba(245,184,46,.28);border-radius:24px;
+      padding:28px 22px;text-align:center;
+      box-shadow:0 20px 55px rgba(0,0,0,.55);
+    }
+    .logo{
+      width:84px;height:84px;margin:0 auto 14px;border-radius:22px;
+      background:#0e0f1c;border:1.5px solid rgba(245,184,46,.45);
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 8px 24px rgba(245,184,46,.16);
+    }
+    h1{font-size:24px;letter-spacing:.3px;direction:ltr}
+    h1 span{color:#f5b82e}
+    .sub{color:#b9bdd1;font-size:14px;margin:6px 0 18px}
+    .badge{
+      display:inline-block;padding:4px 12px;border-radius:999px;
+      background:rgba(245,184,46,.12);color:#f5b82e;
+      border:1px solid rgba(245,184,46,.3);font-size:12.5px;margin-bottom:20px;direction:ltr;
+    }
+    .btn{
+      display:block;width:100%;padding:14px 18px;border-radius:16px;
+      background:linear-gradient(135deg,#f5b82e,#e09a16);
+      color:#141422;font-weight:700;font-size:16px;text-decoration:none;
+      box-shadow:0 10px 26px rgba(245,184,46,.28);
+      transition:transform .15s ease,opacity .15s ease;
+    }
+    .btn:active{transform:scale(.98);opacity:.92}
+    .note{
+      margin-top:18px;padding:12px 14px;border-radius:14px;
+      background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+      color:#aab0c6;font-size:12.5px;text-align:right;
+    }
+    .foot{margin-top:16px;font-size:12px;color:#787f98}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo" aria-hidden="true">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2.2 20.5 7.1v9.8L12 21.8 3.5 16.9V7.1L12 2.2Z" stroke="#f5b82e" stroke-width="1.9" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1><span>Memar</span>Player</h1>
+    <p class="sub">موزیک پلیر هوشمند با دستیار صوتی آناهیتا</p>
+    <div class="badge" id="ver">v10.26.74 • Android APK</div>
+    <a class="btn" id="dl" href="https://github.com/mohamadkaramiyazdi1365-png/memarplayer-live/releases/latest/download/app-release.apk">
+      دانلود مستقیم نسخه اندروید
+    </a>
+    <div class="note">
+      پس از دانلود، فایل <strong>app-release.apk</strong> را باز کنید و روی <strong>Install / نصب</strong> بزنید. (در اولین نصب، اجازه «نصب از این منبع» را فعال کنید.)
+    </div>
+    <div class="foot">همیشه آخرین نسخه رسمی و امضاشده</div>
+  </main>
+  <script>
+    fetch('./version.json',{cache:'no-store'})
+      .then(r=>r.ok?r.json():null)
+      .then(d=>{
+        if(d&&d.versionName){
+          document.getElementById('ver').textContent='v'+d.versionName+' • Android APK';
+        }
+      }).catch(()=>{});
+  </script>
+</body>
+</html>
