@@ -1,12 +1,25 @@
 {
-  "versionCode": 1,
-  "versionName": "10.26.74",
+  "versionCode": 3,
+  "versionName": "10.26.76",
+  "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
   "apkUrl": "https://github.com/mohamadkaramiyazdi1365-png/memarplayer-live/releases/latest",
   "forceUpdate": false,
   "i18n": {
-    "fa": { "notes": "نسخهٔ اول معمار پلیر با آناهیتا و چت صوتی/متنی هوشمند." },
-    "en": { "notes": "First release with Anahita live voice & text assistant." },
-    "ar": { "notes": "الإصدار الأول مع أناهيتا للمحادثة الصوتية والنصية." },
-    "de": { "notes": "Erste Version mit Anahita Sprach- und Textassistentin." }
+    "fa": {
+      "title": "نسخه جدید معمار پلیر (۱۰.۲۶.۷۶)",
+      "notes": "ذخیره‌سازی دائمی آهنگ‌ها روی حافظه خصوصی اندروید (دیگر با بستن اپ پاک نمی‌شوند)، اشتراک‌گذاری مستقیم فایل صوتی و ریمیکس MP3 بدون دوباره‌سازی، لینک اشتراک‌گذاری قابل‌تنظیم از راه دور، اعلان مدرن با رنگ لوگو، و اصلاح تلفظ محمد کرمی در آناهیتا."
+    },
+    "en": {
+      "title": "Memar Player Update (10.26.76)",
+      "notes": "Permanent native Android library storage (songs survive Recents swipe and WebView resets), direct native file & cached remix MP3 sharing, remotely configurable share link, redesigned gold-on-obsidian notification, and fixed Mohammad Karami pronunciation."
+    },
+    "ar": {
+      "title": "تحديث معمار بلاير (10.26.76)",
+      "notes": "تخزين دائم للأغاني في ذاكرة أندرويد الخاصة، مشاركة مباشرة للملفات الصوتية والريمكس، رابط مشاركة قابل للتعديل عن بُعد، إشعار تشغيل عصري بلون الشعار، وتصحيح نطق محمد كَرَمي."
+    },
+    "de": {
+      "title": "Memar Player Update (10.26.76)",
+      "notes": "Dauerhafte Android-Bibliotheksspeicherung, direktes Teilen von Audio und gecachten Remix-MP3s, fernsteuerbarer Share-Link, modernes Benachrichtigungsdesign und korrigierte Aussprache von Mohammad Karami."
+    }
   }
 }
