@@ -1,25 +1,25 @@
 {
-  "versionCode": 3,
-  "versionName": "10.26.76",
+  "versionCode": 4,
+  "versionName": "10.26.77",
   "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
   "apkUrl": "https://github.com/mohamadkaramiyazdi1365-png/memarplayer-live/releases/latest",
   "forceUpdate": false,
   "i18n": {
     "fa": {
-      "title": "نسخه جدید معمار پلیر (۱۰.۲۶.۷۶)",
-      "notes": "ذخیره‌سازی دائمی آهنگ‌ها روی حافظه خصوصی اندروید (دیگر با بستن اپ پاک نمی‌شوند)، اشتراک‌گذاری مستقیم فایل صوتی و ریمیکس MP3 بدون دوباره‌سازی، لینک اشتراک‌گذاری قابل‌تنظیم از راه دور، اعلان مدرن با رنگ لوگو، و اصلاح تلفظ محمد کرمی در آناهیتا."
+      "title": "نسخه جدید معمار پلیر (۱۰.۲۶.۷۷)",
+      "notes": "رفع مشکل خوانایی بنر متحرک در حالت روشن، بازیابی روان‌تر تم و وضعیت بارگذاری کتابخانه در شروع سرد اپ، بومی‌سازی ۴زبانه دسترسی سریع، کنترل‌ها و پیام‌های اشتراک‌گذاری، و بهبود نام‌گذاری ریمیکس‌های آناهیتا."
     },
     "en": {
-      "title": "Memar Player Update (10.26.76)",
-      "notes": "Permanent native Android library storage (songs survive Recents swipe and WebView resets), direct native file & cached remix MP3 sharing, remotely configurable share link, redesigned gold-on-obsidian notification, and fixed Mohammad Karami pronunciation."
+      "title": "Memar Player Update (10.26.77)",
+      "notes": "Fixed light-mode animated banner readability, smoother cold-start theme restore and library loading state, 4-language localization for Quick Access, controls, and share messages, and improved Anahita remix naming."
     },
     "ar": {
-      "title": "تحديث معمار بلاير (10.26.76)",
-      "notes": "تخزين دائم للأغاني في ذاكرة أندرويد الخاصة، مشاركة مباشرة للملفات الصوتية والريمكس، رابط مشاركة قابل للتعديل عن بُعد، إشعار تشغيل عصري بلون الشعار، وتصحيح نطق محمد كَرَمي."
+      "title": "تحديث معمار بلاير (10.26.77)",
+      "notes": "إصلاح وضوح اللافتة المتحركة في الوضع الفاتح، استعادة أكثر سلاسة للسمة وحالة تحميل المكتبة عند بدء التشغيل البارد، توطين بأربع لغات للوصول السريع وأزرار التحكم ورسائل المشاركة، وتحسين تسمية ريمكسات أناهيتا."
     },
     "de": {
-      "title": "Memar Player Update (10.26.76)",
-      "notes": "Dauerhafte Android-Bibliotheksspeicherung, direktes Teilen von Audio und gecachten Remix-MP3s, fernsteuerbarer Share-Link, modernes Benachrichtigungsdesign und korrigierte Aussprache von Mohammad Karami."
+      "title": "Memar Player Update (10.26.77)",
+      "notes": "Lesbarkeit des animierten Banners im Hellmodus behoben, flüssigere Wiederherstellung des Designs und des Bibliotheks-Ladestatus beim Kaltstart, 4-sprachige Lokalisierung für Schnellzugriff, Steuerung und Teilen-Nachrichten sowie verbesserte Benennung von Anahita-Remixen."
     }
   }
 }
