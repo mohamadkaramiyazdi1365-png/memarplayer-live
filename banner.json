@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-26T00:00:00Z",
+  "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
+  "global": {
+    "enabled": true,
+    "type": "animation",
+    "preset": "newyear",
+    "icon": "✨",
+    "color": "#f5b82e",
+    "title": "Memar Player v10.26.76",
+    "text": "New Year edition — permanent library storage, native sharing, and smoother playback.",
+    "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/"
+  },
+  "locales": {
+    "fa": {
+      "enabled": true,
+      "type": "animation",
+      "preset": "snow",
+      "icon": "❄️",
+      "color": "#f5b82e",
+      "title": "معمار پلیر ۱۰.۲۶.۷۶ آماده است",
+      "text": "زمستان مبارک! ذخیره‌سازی دائمی آهنگ‌ها، اشتراک‌گذاری مستقیم و لینک هوشمند فعال شد.",
+      "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
+      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/"
+    },
+    "en": {
+      "enabled": true,
+      "type": "animation",
+      "preset": "newyear",
+      "icon": "🎉",
+      "color": "#f5b82e",
+      "title": "Happy New Year from Memar Player",
+      "text": "Enjoy permanent Android library storage, native sharing, and upgraded notifications.",
+      "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
+      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/"
+    },
+    "ar": {
+      "enabled": true,
+      "type": "text",
+      "title": "تحديث معمار بلاير 10.26.76",
+      "text": "حفظ دائم للمكتبة داخل أندرويد، مشاركة مباشرة، وإشعارات تشغيل عصرية بلون الشعار.",
+      "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
+      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/"
+    },
+    "de": {
+      "enabled": true,
+      "type": "animation",
+      "preset": "christmas",
+      "icon": "🎄",
+      "color": "#f5b82e",
+      "title": "Frohe Feiertage mit Memar Player",
+      "text": "Dauerhafte Android-Bibliothek, natives Teilen und modernes Medien-Notification-Design.",
+      "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
+      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/"
+    }
+  }
+}
