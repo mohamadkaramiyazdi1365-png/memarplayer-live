@@ -8,7 +8,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Memar Player" />
 <meta property="og:title" content="Memar Player — موزیک‌پلیر هوشمند معمار" />
-<meta property="og:description" content="موزیک‌پلیر هوشمند با دستیار صوتی آناهیتا، اکولایزر حرفه‌ای و دانلود مستقیم نسخه اندروید." />
+<meta property="og:description" content="موزیک‌پلیر هوشمند معمار با دستیار صوتی آناهیتا، اکولایزر حرفه‌ای و دانلود مستقیم نسخه اندروید." />
 <meta property="og:url" content="https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/" />
 <meta property="og:image" content="https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/og-cover.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -21,9 +21,16 @@
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,sans-serif;
     background:radial-gradient(circle at top,#1d1f3a 0%,#0b0c17 62%);color:#f5f6fa}
   .card{width:100%;max-width:440px;background:rgba(20,22,41,.92);border:1px solid rgba(245,184,46,.32);
-    border-radius:26px;padding:30px 24px;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,.55)}
+    border-radius:26px;padding:24px 24px 28px;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,.55)}
+  .lang-bar{display:inline-flex;align-items:center;gap:4px;padding:4px;margin:0 auto 20px;
+    background:rgba(11,12,23,.65);border:1px solid rgba(245,184,46,.22);border-radius:999px;direction:ltr}
+  .lang-btn{border:0;background:transparent;color:#9da4bd;font-size:11.5px;font-weight:700;
+    padding:5px 11px;border-radius:999px;cursor:pointer;letter-spacing:.4px;transition:all .16s ease}
+  .lang-btn:hover{color:#f5f6fa}
+  .lang-btn.active{background:linear-gradient(135deg,#f5b82e,#e09f1f);color:#141629;
+    box-shadow:0 3px 10px rgba(245,184,46,.28)}
   .logo{width:76px;height:76px;margin:0 auto 16px;display:block}
-  h1{margin:0 0 6px;font-size:26px;font-weight:800;letter-spacing:-.2px}
+  h1{margin:0 0 6px;font-size:26px;font-weight:800;letter-spacing:-.2px;direction:ltr}
   h1 span{color:#f5b82e}
   .sub{margin:0 0 22px;font-size:14px;color:#b2bad6;line-height:1.7}
   .btn{display:block;width:100%;padding:14px 18px;border-radius:16px;text-decoration:none;
@@ -35,15 +42,108 @@
 </head>
 <body>
   <main class="card">
+    <nav class="lang-bar" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="fa">FA</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="ar">AR</button>
+      <button type="button" class="lang-btn" data-lang="de">DE</button>
+    </nav>
     <svg class="logo" viewBox="0 0 80 80" fill="none" aria-label="Memar Player">
       <rect x="3" y="3" width="74" height="74" rx="20" fill="#181a33" stroke="#f5b82e" stroke-width="2.6"/>
       <polygon points="40,14 62,27 62,53 40,66 18,53 18,27" fill="none" stroke="#f5b82e" stroke-width="4" stroke-linejoin="round"/>
       <polygon points="40,26 52,33 52,47 40,54 28,47 28,33" fill="#f5b82e" opacity="0.22"/>
     </svg>
     <h1><span>Memar</span> Player</h1>
-    <p class="sub">موزیک‌پلیر هوشمند معمار با دستیار صوتی آناهیتا، اکولایزر حرفه‌ای و اشتراک‌گذاری مستقیم.</p>
-    <a class="btn" href="https://github.com/mohamadkaramiyazdi1365-png/memarplayer-live/releases/latest/download/app-release.apk">دانلود مستقیم نسخه اندروید</a>
-    <div class="meta">نسخه ۱۰.۲۶.۷۹ • طراحی و توسعه: محمد کرمی</div>
+    <p class="sub" id="t-sub">موزیک‌پلیر هوشمند معمار با دستیار صوتی آناهیتا، اکولایزر حرفه‌ای و اشتراک‌گذاری مستقیم.</p>
+    <a class="btn" id="t-btn" href="https://github.com/mohamadkaramiyazdi1365-png/memarplayer-live/releases/latest/download/app-release.apk">دانلود مستقیم نسخه اندروید</a>
+    <div class="meta" id="t-meta">نسخه ۱۰.۲۶.۷۹ • طراحی و توسعه: محمد کرمی</div>
   </main>
+  <script>
+  (function(){
+    "use strict";
+    var COPY={
+      fa:{
+        dir:"rtl",
+        title:"Memar Player — موزیک‌پلیر هوشمند معمار",
+        sub:"موزیک‌پلیر هوشمند معمار با دستیار صوتی آناهیتا، اکولایزر حرفه‌ای و اشتراک‌گذاری مستقیم.",
+        btn:"دانلود مستقیم نسخه اندروید",
+        meta:"نسخه ۱۰.۲۶.۷۹ • طراحی و توسعه: محمد کرمی"
+      },
+      en:{
+        dir:"ltr",
+        title:"Memar Player — Smart Music Player",
+        sub:"Memar Player with Anahita AI Voice DJ, pro equalizer, and instant sharing.",
+        btn:"Direct Download for Android (APK)",
+        meta:"Version 10.26.79 • Design & Development: Mohammad Karami"
+      },
+      ar:{
+        dir:"rtl",
+        title:"Memar Player — مشغل الموسيقى الذكي",
+        sub:"معمار بلاير مع المساعد الصوتي آناهيتا، معادل صوت احترافي ومشاركة مباشرة.",
+        btn:"تحميل مباشر لنظام أندرويد (APK)",
+        meta:"الإصدار 10.26.79 • تصميم وتطوير: محمد كرمي"
+      },
+      de:{
+        dir:"ltr",
+        title:"Memar Player — Intelligenter Musikplayer",
+        sub:"Memar Player mit Anahita KI-Voice-DJ, Pro-Equalizer und direktem Teilen.",
+        btn:"Direkter Download für Android (APK)",
+        meta:"Version 10.26.79 • Design & Entwicklung: Mohammad Karami"
+      }
+    };
+    var KEY="memar_live_lang";
+    function norm(v){
+      if(!v)return "";
+      var k=String(v).toLowerCase().slice(0,2);
+      return COPY[k]?k:"";
+    }
+    function detect(){
+      try{
+        var q=norm(new URLSearchParams(location.search).get("lang"));
+        if(q)return q;
+      }catch(_){}
+      try{
+        var s=norm(localStorage.getItem(KEY));
+        if(s)return s;
+      }catch(_){}
+      try{
+        var n=norm(navigator.language||navigator.userLanguage);
+        if(n)return n;
+      }catch(_){}
+      return "fa";
+    }
+    var subEl=document.getElementById("t-sub");
+    var btnEl=document.getElementById("t-btn");
+    var metaEl=document.getElementById("t-meta");
+    var btns=document.querySelectorAll(".lang-btn");
+    function apply(lang,save){
+      var c=COPY[lang]||COPY.fa;
+      document.documentElement.lang=lang;
+      document.documentElement.dir=c.dir;
+      document.title=c.title;
+      if(subEl)subEl.textContent=c.sub;
+      if(btnEl)btnEl.textContent=c.btn;
+      if(metaEl)metaEl.textContent=c.meta;
+      for(var i=0;i<btns.length;i++){
+        var active=btns[i].getAttribute("data-lang")===lang;
+        btns[i].classList.toggle("active",active);
+        btns[i].setAttribute("aria-pressed",active?"true":"false");
+      }
+      if(save){try{localStorage.setItem(KEY,lang);}catch(_){}}
+    }
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener("click",function(){
+        var l=this.getAttribute("data-lang");
+        apply(l,true);
+        try{
+          var u=new URL(location.href);
+          u.searchParams.set("lang",l);
+          history.replaceState(null,"",u.toString());
+        }catch(_){}
+      });
+    }
+    apply(detect(),false);
+  })();
+  </script>
 </body>
 </html>
