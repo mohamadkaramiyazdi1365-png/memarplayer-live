@@ -37,7 +37,7 @@ html[dir="ltr"] .slide{direction:ltr;text-align:left}
 </head>
 <body>
 <div class="card">
-<video id="bgv" class="bg-video" autoplay muted playsinline preload="auto" poster="https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/361476145_1798329098325484.jpg">
+<video id="bgv" class="bg-video" autoplay muted playsinline webkit-playsinline preload="auto" poster="https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/361476145_1798329098325484.jpg">
 <source src="https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027.mp4" type="video/mp4">
 </video>
 <div class="scrim"></div>
@@ -114,12 +114,30 @@ var videoEnded=false;
 var targetMs=Date.UTC(2027,0,1,0,0,0);
 var reduced=false;
 try{reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(_){}
+function tryPlay(){
+if(!videoEl||videoEnded||videoEl.ended||document.hidden)return;
+try{
+videoEl.muted=true;
+videoEl.defaultMuted=true;
+videoEl.playsInline=true;
+videoEl.setAttribute("muted","");
+videoEl.setAttribute("playsinline","");
+videoEl.setAttribute("webkit-playsinline","");
+var p=videoEl.play();
+if(p&&p.catch)p.catch(function(){});
+}catch(_){}
+}
 if(videoEl){
 videoEl.addEventListener("ended",function(){
 videoEnded=true;
 try{videoEl.pause();}catch(_){}
 });
+["loadedmetadata","canplay"].forEach(function(ev){
+videoEl.addEventListener(ev,tryPlay);
+});
 }
+document.addEventListener("DOMContentLoaded",tryPlay);
+window.addEventListener("pageshow",tryPlay);
 cfg.slides.forEach(function(item,idx){
 var s=document.createElement("div");
 s.className="slide"+(idx===0?" active":"");
@@ -259,7 +277,7 @@ renderCountdown();
 if(!cdTimer&&Date.now()<targetMs){cdTimer=setInterval(renderCountdown,1000);}
 restartCarousel();
 startSnow();
-if(!videoEnded&&videoEl){try{var p=videoEl.play();if(p&&p.catch)p.catch(function(){});}catch(_){}}
+tryPlay();
 }
 function handleVisibility(){
 if(document.hidden){
