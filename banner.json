@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T10:08:10Z",
+  "updatedAt": "2026-12-27T10:38:02Z",
   "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
   "global": {
     "enabled": true,
@@ -9,7 +9,7 @@
     "title": "",
     "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
     "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
-    "depth4d": true
+    "depth4d": false
   },
   "locales": {
     "fa": {
@@ -19,7 +19,7 @@
       "title": "",
       "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
       "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
-      "depth4d": true
+      "depth4d": false
     },
     "en": {
       "enabled": true,
@@ -28,7 +28,7 @@
       "title": "",
       "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
       "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
-      "depth4d": true
+      "depth4d": false
     },
     "ar": {
       "enabled": true,
@@ -37,7 +37,7 @@
       "title": "",
       "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
       "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
-      "depth4d": true
+      "depth4d": false
     },
     "de": {
       "enabled": true,
@@ -46,7 +46,7 @@
       "title": "",
       "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
       "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
-      "depth4d": true
+      "depth4d": false
     }
   }
 }
