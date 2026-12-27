@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T09:37:24Z",
+  "updatedAt": "2026-12-27T09:47:02Z",
   "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
   "global": {
     "enabled": true,
     "type": "sandbox",
-    "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027-card.html?lang=en",
+    "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027-card.html?lang=en&v=2",
     "title": "",
     "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
     "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
@@ -15,7 +15,7 @@
     "fa": {
       "enabled": true,
       "type": "sandbox",
-      "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027-card.html?lang=fa",
+      "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027-card.html?lang=fa&v=2",
       "title": "",
       "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
       "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
@@ -24,7 +24,7 @@
     "en": {
       "enabled": true,
       "type": "sandbox",
-      "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027-card.html?lang=en",
+      "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027-card.html?lang=en&v=2",
       "title": "",
       "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
       "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
@@ -33,7 +33,7 @@
     "ar": {
       "enabled": true,
       "type": "sandbox",
-      "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027-card.html?lang=ar",
+      "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027-card.html?lang=ar&v=2",
       "title": "",
       "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
       "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
@@ -42,7 +42,7 @@
     "de": {
       "enabled": true,
       "type": "sandbox",
-      "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027-card.html?lang=de",
+      "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027-card.html?lang=de&v=2",
       "title": "",
       "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
       "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
