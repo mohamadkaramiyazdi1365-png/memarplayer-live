@@ -1,25 +1,25 @@
 {
-  "versionCode": 4,
-  "versionName": "10.26.77",
+  "versionCode": 6,
+  "versionName": "10.26.79",
   "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
   "apkUrl": "https://github.com/mohamadkaramiyazdi1365-png/memarplayer-live/releases/latest",
   "forceUpdate": false,
   "i18n": {
     "fa": {
-      "title": "نسخه جدید معمار پلیر (۱۰.۲۶.۷۷)",
-      "notes": "رفع مشکل خوانایی بنر متحرک در حالت روشن، بازیابی روان‌تر تم و وضعیت بارگذاری کتابخانه در شروع سرد اپ، بومی‌سازی ۴زبانه دسترسی سریع، کنترل‌ها و پیام‌های اشتراک‌گذاری، و بهبود نام‌گذاری ریمیکس‌های آناهیتا."
+      "title": "نسخه جدید معمار پلیر (۱۰.۲۶.۷۹)",
+      "notes": "نشانگر زنده اتصال شبکه، بازیابی خودکار صدا پس از بازگشت از گالری و برنامه‌های ویدیویی، بازیابی فوری زبان هنگام اجرای اولیه، پنهان‌سازی آیکون پیش‌فرض خاکستری پخش ویدیوی اندروید، و موتور بنر نسخه ۲ (پخش یک‌باره ویدیوی ورودی همراه با بارش برف مداوم، زیرنویس ۴ زبانه، حالت ۴بعدی اختیاری و توقف برای صرفه‌جویی باتری خارج از صفحه خانه)."
     },
     "en": {
-      "title": "Memar Player Update (10.26.77)",
-      "notes": "Fixed light-mode animated banner readability, smoother cold-start theme restore and library loading state, 4-language localization for Quick Access, controls, and share messages, and improved Anahita remix naming."
+      "title": "Memar Player Update (10.26.79)",
+      "notes": "Instant live network badge, automatic audio recovery after returning from Gallery/video apps, instant cold-start language restore, hidden default Android gray video play icon, and Banner Engine v2 (one-shot entry video with continuous snowfall, 4-language subtitle, optional 4D mode, and battery-saving pause off Home)."
     },
     "ar": {
-      "title": "تحديث معمار بلاير (10.26.77)",
-      "notes": "إصلاح وضوح اللافتة المتحركة في الوضع الفاتح، استعادة أكثر سلاسة للسمة وحالة تحميل المكتبة عند بدء التشغيل البارد، توطين بأربع لغات للوصول السريع وأزرار التحكم ورسائل المشاركة، وتحسين تسمية ريمكسات أناهيتا."
+      "title": "تحديث معمار بلاير (10.26.79)",
+      "notes": "شارة اتصال الشبكة الفورية المباشرة، استعادة الصوت تلقائياً بعد العودة من المعرض وتطبيقات الفيديو، استعادة اللغة فوراً عند التشغيل الأولي، إخفاء أيقونة تشغيل الفيديو الرمادية الافتراضية في أندرويد، ومحرك البانر الإصدار الثاني (تشغيل الفيديو مرة واحدة مع تساقط ثلوج مستمر، ترجمة بـ 4 لغات، وضع رباعي الأبعاد اختياري وإيقاف مؤقت لتوفير البطارية خارج الصفحة الرئيسية)."
     },
     "de": {
-      "title": "Memar Player Update (10.26.77)",
-      "notes": "Lesbarkeit des animierten Banners im Hellmodus behoben, flüssigere Wiederherstellung des Designs und des Bibliotheks-Ladestatus beim Kaltstart, 4-sprachige Lokalisierung für Schnellzugriff, Steuerung und Teilen-Nachrichten sowie verbesserte Benennung von Anahita-Remixen."
+      "title": "Memar Player Update (10.26.79)",
+      "notes": "Sofortiges Live-Netzwerkabzeichen, automatische Audiowiederherstellung nach Rückkehr aus Galerie- und Video-Apps, sofortige Sprachwiederherstellung beim Kaltstart, ausgeblendetes graues Standard-Videosymbol von Android sowie Banner Engine v2 (einmaliges Einstiegsvideo mit durchgehendem Schneefall, 4-sprachigem Untertitel, optionalem 4D-Modus und energiesparender Pause außerhalb der Startseite)."
     }
   }
 }
