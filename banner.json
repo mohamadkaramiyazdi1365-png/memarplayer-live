@@ -1,52 +1,72 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T10:38:02Z",
+  "updatedAt": "2026-12-27T11:05:15Z",
   "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
   "global": {
     "enabled": true,
-    "type": "sandbox",
-    "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027-card.html?lang=en&v=3",
-    "title": "",
+    "type": "video",
+    "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027.mp4",
+    "poster": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/361476145_1798329098325484.jpg",
+    "playOnce": true,
+    "endSnow": true,
+    "depth4d": false,
+    "title": "Happy New Year 2027 ✨",
+    "text": "Warm winter moments, curated by Memar Player",
     "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
-    "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
-    "depth4d": false
+    "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/"
   },
   "locales": {
     "fa": {
       "enabled": true,
-      "type": "sandbox",
-      "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027-card.html?lang=fa&v=3",
-      "title": "",
+      "type": "video",
+      "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027.mp4",
+      "poster": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/361476145_1798329098325484.jpg",
+      "playOnce": true,
+      "endSnow": true,
+      "depth4d": false,
+      "title": "Happy New Year 2027 ✨",
+      "text": "لحظه‌های گرم و پرموسیقی با معمار پلیر",
       "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
-      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
-      "depth4d": false
+      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/"
     },
     "en": {
       "enabled": true,
-      "type": "sandbox",
-      "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027-card.html?lang=en&v=3",
-      "title": "",
+      "type": "video",
+      "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027.mp4",
+      "poster": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/361476145_1798329098325484.jpg",
+      "playOnce": true,
+      "endSnow": true,
+      "depth4d": false,
+      "title": "Happy New Year 2027 ✨",
+      "text": "Warm winter moments, curated by Memar Player",
       "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
-      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
-      "depth4d": false
+      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/"
     },
     "ar": {
       "enabled": true,
-      "type": "sandbox",
-      "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027-card.html?lang=ar&v=3",
-      "title": "",
+      "type": "video",
+      "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027.mp4",
+      "poster": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/361476145_1798329098325484.jpg",
+      "playOnce": true,
+      "endSnow": true,
+      "depth4d": false,
+      "title": "Happy New Year 2027 ✨",
+      "text": "لحظات شتوية دافئة مع معمار بلاير",
       "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
-      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
-      "depth4d": false
+      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/"
     },
     "de": {
       "enabled": true,
-      "type": "sandbox",
-      "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027-card.html?lang=de&v=3",
-      "title": "",
+      "type": "video",
+      "src": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027.mp4",
+      "poster": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/361476145_1798329098325484.jpg",
+      "playOnce": true,
+      "endSnow": true,
+      "depth4d": false,
+      "title": "Happy New Year 2027 ✨",
+      "text": "Warme Wintermomente mit Memar Player",
       "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
-      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
-      "depth4d": false
+      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/"
     }
   }
 }
