@@ -2,294 +2,768 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Happy New Year 2027</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>MemarPlayer · New Year 2027</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;min-width:100%;height:150px;max-height:150px;margin:0;padding:0;overflow:hidden;background:#0d1628;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,sans-serif;color:#f8fafc;-webkit-font-smoothing:antialiased}
-.card{position:relative;width:100%;min-width:100%;height:150px;max-height:150px;overflow:hidden;border-radius:12px;border:1px solid rgba(245,184,46,.32);box-shadow:inset 0 0 22px rgba(245,184,46,.14);background:#0d1628;display:block}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;min-width:100%;height:150px;max-height:150px;margin:0;padding:0;overflow:hidden;background:#09111f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,sans-serif;color:#f8fafc;-webkit-font-smoothing:antialiased;user-select:none}
+.card{position:relative;width:100%;min-width:100%;height:150px;max-height:150px;overflow:hidden;border-radius:12px;border:1px solid rgba(245,184,46,.34);box-shadow:inset 0 0 24px rgba(245,184,46,.12),0 4px 16px rgba(0,0,0,.35);background:#09111f;display:block;cursor:pointer;touch-action:pan-y}
+.card.light-theme{border-color:rgba(217,155,28,.45);box-shadow:inset 0 0 20px rgba(245,184,46,.16)}
+/* Slide 1 media layer */
+.bg-layer{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .65s ease;pointer-events:none;z-index:0}
+.bg-layer.active{opacity:1}
 .bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none}
-.scrim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(90deg,rgba(8,14,28,.88) 0%,rgba(10,18,36,.72) 40%,rgba(10,18,36,.22) 66%,rgba(10,18,36,.04) 100%),radial-gradient(circle at 86% 68%,rgba(245,184,46,.14) 0%,rgba(245,184,46,0) 48%);z-index:1}
-.snow{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:2}
-.content{position:absolute;left:0;top:0;bottom:0;width:66%;max-width:300px;z-index:3;padding:12px 12px 10px 14px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
-.cd-pill{display:inline-flex;align-items:center;gap:5px;padding:3.5px 9px;border-radius:999px;background:rgba(13,22,40,.58);border:1px solid rgba(245,184,46,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fde68a;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.24)}
-html[dir="rtl"] .cd-pill{direction:rtl}
-html[dir="ltr"] .cd-pill{direction:ltr}
-.cd-item{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap}
-.cd-num{font-size:10px;font-weight:700;font-variant-numeric:tabular-nums;color:#fde68a;unicode-bidi:isolate}
-.cd-unit{font-size:8.5px;font-weight:500;color:rgba(248,250,252,.86);unicode-bidi:isolate}
-.cd-sep{font-size:9px;opacity:.48;color:#f8fafc;line-height:1}
-.slides{position:relative;width:100%;height:68px}
-.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:3px;opacity:0;transform:translateY(4px);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
+.scrim-s1{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+html[dir="ltr"] .scrim-s1{background:linear-gradient(90deg,rgba(7,13,26,.90) 0%,rgba(9,16,32,.74) 40%,rgba(9,16,32,.20) 68%,rgba(9,16,32,.04) 100%),radial-gradient(circle at 80% 66%,rgba(245,184,46,.14) 0%,rgba(245,184,46,0) 48%)}
+html[dir="rtl"] .scrim-s1{background:linear-gradient(270deg,rgba(7,13,26,.90) 0%,rgba(9,16,32,.74) 40%,rgba(9,16,32,.20) 68%,rgba(9,16,32,.04) 100%),radial-gradient(circle at 20% 66%,rgba(245,184,46,.14) 0%,rgba(245,184,46,0) 48%)}
+.fx-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:2;opacity:1;transition:opacity .5s ease}
+.fx-canvas.dim{opacity:.22}
+/* Glass backdrops for Slides 2, 3, 4 */
+.slide-bg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s ease;pointer-events:none;z-index:1}
+.slide-bg.active{opacity:1}
+.slide-bg.s2{background:radial-gradient(circle at 86% 24%,rgba(245,184,46,.22) 0%,rgba(245,184,46,0) 46%),radial-gradient(circle at 12% 85%,rgba(56,189,248,.14) 0%,rgba(56,189,248,0) 50%),linear-gradient(135deg,#0b1326 0%,#111d36 55%,#1a2235 100%)}
+.slide-bg.s3{background:radial-gradient(circle at 82% 30%,rgba(234,179,8,.20) 0%,rgba(234,179,8,0) 44%),radial-gradient(circle at 18% 75%,rgba(168,85,247,.18) 0%,rgba(168,85,247,0) 50%),linear-gradient(135deg,#0d1226 0%,#151b35 55%,#1e1b33 100%)}
+.slide-bg.s4{background:radial-gradient(circle at 85% 50%,rgba(245,184,46,.24) 0%,rgba(245,184,46,0) 48%),radial-gradient(circle at 15% 18%,rgba(245,184,46,.10) 0%,rgba(245,184,46,0) 42%),linear-gradient(135deg,#0a1222 0%,#121a2d 50%,#1d1b22 100%)}
+.deco-grid{position:absolute;inset:0;opacity:.08;background-image:linear-gradient(rgba(245,184,46,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(245,184,46,.45) 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(circle at 82% 50%,#000 0%,transparent 72%);-webkit-mask-image:radial-gradient(circle at 82% 50%,#000 0%,transparent 72%)}
+.deco-orb{position:absolute;width:84px;height:84px;border-radius:999px;border:1px solid rgba(245,184,46,.26);box-shadow:inset 0 0 22px rgba(245,184,46,.14);top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;color:#fcd34d;font-size:26px}
+html[dir="ltr"] .deco-orb{right:18px}
+html[dir="rtl"] .deco-orb{left:18px}
+.deco-orb::after{content:"";position:absolute;inset:-8px;border-radius:999px;border:1px dashed rgba(245,184,46,.18)}
+/* Content container */
+.content{position:absolute;inset:0;z-index:3;padding:11px 14px 10px 14px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+html[dir="ltr"] .content{align-items:flex-start}
+html[dir="rtl"] .content{align-items:flex-start;direction:rtl}
+.slides-wrap{position:relative;width:100%;flex:1;min-height:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:5px;opacity:0;transform:translateY(5px);transition:opacity .52s ease,transform .52s ease;pointer-events:none}
 .slide.active{opacity:1;transform:translateY(0)}
+.slide.s1-layout{max-width:68%;justify-content:space-between;padding-top:1px;padding-bottom:6px}
+.slide.glass-layout{max-width:74%;justify-content:center;gap:5px;padding-bottom:4px}
 html[dir="rtl"] .slide{direction:rtl;text-align:right}
 html[dir="ltr"] .slide{direction:ltr;text-align:left}
-.slide-title{font-size:13px;font-weight:700;line-height:1.28;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.65);letter-spacing:-.1px}
-.slide-sub{font-size:10px;font-weight:400;line-height:1.38;color:rgba(241,245,249,.92);text-shadow:0 1px 5px rgba(0,0,0,.72);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.dots{display:flex;align-items:center;gap:5px;padding-top:1px}
-.dot{width:5px;height:5px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.32);cursor:pointer;transition:width .3s ease,background .3s ease}
-.dot.active{width:14px;background:#f5b82e;box-shadow:0 0 6px rgba(245,184,46,.65)}
+/* Pills & badges */
+.cd-pill,.badge-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:rgba(11,19,36,.68);border:1px solid rgba(245,184,46,.46);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fde68a;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.28);width:fit-content;max-width:100%}
+.cd-pill.celebrate{background:linear-gradient(90deg,rgba(245,158,11,.32),rgba(234,179,8,.20));border-color:rgba(253,224,71,.78);color:#fef08a}
+.badge-pill{font-size:9.5px;font-weight:700;letter-spacing:.2px;padding:2.5px 8.5px}
+.badge-dot{width:5.5px;height:5.5px;border-radius:999px;background:#f5b82e;box-shadow:0 0 6px rgba(245,184,46,.8);flex:0 0 auto}
+.cd-item{display:inline-flex;align-items:baseline;gap:2.5px;white-space:nowrap}
+.cd-num{font-size:10px;font-weight:700;font-variant-numeric:tabular-nums;color:#fde68a;unicode-bidi:isolate}
+.cd-unit{font-size:8.5px;font-weight:500;color:rgba(248,250,252,.88);unicode-bidi:isolate}
+.cd-sep{font-size:9px;opacity:.5;color:#f8fafc;line-height:1}
+/* Typography */
+.s-title{font-size:13.5px;font-weight:800;line-height:1.25;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.68);letter-spacing:-.1px}
+.s-title.gold{color:#fef3c7}
+.s-sub{font-size:10px;font-weight:400;line-height:1.38;color:rgba(241,245,249,.92);text-shadow:0 1px 5px rgba(0,0,0,.68);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Feature chips */
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:1px}
+.chip{font-size:8.5px;font-weight:600;color:#e2e8f0;background:rgba(255,255,255,.08);border:1px solid rgba(245,184,46,.28);padding:2px 6.5px;border-radius:6px;white-space:nowrap}
+/* Slide 4 CTA pill */
+.cta-pill{display:inline-flex;align-items:center;gap:5px;margin-top:2px;padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,#f5b82e 0%,#eab308 100%);color:#0f172a;font-size:9.3px;font-weight:800;line-height:1.2;box-shadow:0 2px 10px rgba(245,184,46,.38);width:fit-content;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto;cursor:pointer;border:0}
+.cta-pill:active{transform:scale(.97)}
+/* Footer dots + progress bar */
+.footer{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;padding-top:2px;pointer-events:auto}
+.dots{display:flex;align-items:center;gap:5px}
+.dot{width:5px;height:5px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.32);cursor:pointer;transition:width .28s ease,background .28s ease}
+.dot.active{width:16px;background:#f5b82e;box-shadow:0 0 7px rgba(245,184,46,.7)}
+.progress-track{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.10);z-index:4;pointer-events:none;overflow:hidden}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#fde68a);box-shadow:0 0 6px rgba(245,184,46,.7);transform-origin:left center}
+html[dir="rtl"] .progress-bar{transform-origin:right center;margin-left:auto}
+@media (max-width:340px){
+.slide.glass-layout{max-width:82%}
+.deco-orb{width:64px;height:64px;font-size:20px;opacity:.75}
+.s-title{font-size:12.5px}
+.cta-pill{font-size:8.6px;padding:3.5px 8.5px}
+}
 @media (prefers-reduced-motion:reduce){
-.slide,.dot{transition:none!important}
-.snow{display:none!important}
+.slide,.dot,.bg-layer,.slide-bg,.fx-canvas{transition:none!important}
+.fx-canvas{display:none!important}
 }
 </style>
 </head>
 <body>
-<div class="card">
-<video id="bgv" class="bg-video" autoplay muted playsinline webkit-playsinline preload="auto" poster="https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/361476145_1798329098325484.jpg">
-<source src="https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027.mp4" type="video/mp4">
-</video>
-<div class="scrim"></div>
-<canvas class="snow" id="snow" aria-hidden="true"></canvas>
-<div class="content">
-<div class="cd-pill" id="cd" aria-live="polite">2027 ✨</div>
-<div class="slides" id="slides"></div>
-<div class="dots" id="dots" role="tablist" aria-label="Banner slides"></div>
-</div>
+<div class="card" id="card" role="region" aria-label="MemarPlayer Showcase Banner">
+  <div class="bg-layer active" id="bgS1">
+    <video id="bgv" class="bg-video" autoplay muted playsinline webkit-playsinline preload="auto" poster="https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/361476145_1798329098325484.jpg">
+      <source src="https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/newyear-2027.mp4" type="video/mp4">
+    </video>
+    <div class="scrim-s1"></div>
+  </div>
+  <div class="slide-bg s2" id="bgS2"><div class="deco-grid"></div><div class="deco-orb" aria-hidden="true">♪</div></div>
+  <div class="slide-bg s3" id="bgS3"><div class="deco-grid"></div><div class="deco-orb" aria-hidden="true">✦</div></div>
+  <div class="slide-bg s4" id="bgS4"><div class="deco-grid"></div><div class="deco-orb" aria-hidden="true">◈</div></div>
+  <canvas class="fx-canvas" id="fx" aria-hidden="true"></canvas>
+  <div class="content">
+    <div class="slides-wrap" id="slidesWrap"></div>
+    <div class="footer">
+      <div class="dots" id="dots" role="tablist" aria-label="Banner slides"></div>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-bar" id="pbar"></div></div>
 </div>
 <script>
 (function(){
 "use strict";
-var DATA={
-en:{
-dir:"ltr",
-units:{d:"d",h:"h",m:"m",s:"s",done:"2027 ✨"},
-slides:[
-{t:"Happy New Year 2027 ✨",s:"Warm winter moments, curated by Memar Player"},
-{t:"Anahita AI Voice DJ",s:"Curated tracks by voice, tailored to every moment"},
-{t:"Share Memar Player",s:"Invite friends to enjoy warm winter playlists together"}
-]
-},
-fa:{
-dir:"rtl",
-units:{d:"روز",h:"ساعت",m:"دقیقه",s:"ثانیه",done:"2027 ✨"},
-slides:[
-{t:"Happy New Year 2027 ✨",s:"لحظه‌های گرم و پرموسیقی با معمار پلیر"},
-{t:"آناهیتا، دی‌جی هوشمند",s:"انتخاب موسیقی با صدای شما، همراه هر لحظه و مسیر"},
-{t:"با دوستان به اشتراک بگذارید",s:"لذت شنیدن معمار پلیر را با عزیزانتان شریک شوید"}
-]
-},
-ar:{
-dir:"rtl",
-units:{d:"يوم",h:"س",m:"د",s:"ث",done:"2027 ✨"},
-slides:[
-{t:"Happy New Year 2027 ✨",s:"لحظات شتوية دافئة مع معمار بلاير"},
-{t:"آناهيتا، دي جي ذكي",s:"موسيقى مختارة بصوتك في كل لحظة"},
-{t:"شارك معمار بلاير",s:"ادعُ أصدقاءك للاستمتاع بالموسيقى معًا"}
-]
-},
-de:{
-dir:"ltr",
-units:{d:"T",h:"Std",m:"Min",s:"Sek",done:"2027 ✨"},
-slides:[
-{t:"Happy New Year 2027 ✨",s:"Warme Wintermomente mit Memar Player"},
-{t:"Anahita KI-Voice-DJ",s:"Musik per Stimme, passend zu jedem Moment"},
-{t:"Memar Player teilen",s:"Lade Freunde zu gemeinsamen Wintermomenten ein"}
-]
-}
+
+/* Calibrated normalized coordinates on 16:9 poster/video (1344x756 / 1280x720) */
+var CALIB = {
+  chimneyX: 0.835,
+  chimneyY: 0.348,
+  santaY: 0.19, /* visible upper night-sky band in cover-cropped banner */
+  lights: [
+    { x: 0.744, y: 0.680, r: 0.048, phase: 0.0, speed: 0.90, base: 0.24 },
+    { x: 0.752, y: 0.549, r: 0.036, phase: 1.1, speed: 1.10, base: 0.22 },
+    { x: 0.835, y: 0.694, r: 0.030, phase: 2.3, speed: 0.85, base: 0.20 },
+    { x: 0.883, y: 0.559, r: 0.026, phase: 3.4, speed: 1.25, base: 0.19 },
+    { x: 0.835, y: 0.565, r: 0.024, phase: 0.7, speed: 1.35, base: 0.17 },
+    { x: 0.693, y: 0.702, r: 0.028, phase: 4.2, speed: 1.05, base: 0.19 },
+    { x: 0.676, y: 0.795, r: 0.032, phase: 5.0, speed: 0.75, base: 0.14 },
+    { x: 0.621, y: 0.699, r: 0.022, phase: 1.8, speed: 1.15, base: 0.15 },
+    { x: 0.568, y: 0.730, r: 0.020, phase: 2.9, speed: 1.30, base: 0.13 }
+  ]
 };
-var lang="en";
-try{
-var q=new URLSearchParams(location.search).get("lang");
-if(q){var k=q.toLowerCase().slice(0,2);if(DATA[k])lang=k;}
-}catch(_){}
-var cfg=DATA[lang]||DATA.en;
-document.documentElement.lang=lang;
-document.documentElement.dir=cfg.dir;
-var slidesEl=document.getElementById("slides");
-var dotsEl=document.getElementById("dots");
-var cdEl=document.getElementById("cd");
-var videoEl=document.getElementById("bgv");
-var canvas=document.getElementById("snow");
-var ctx=canvas&&canvas.getContext?canvas.getContext("2d"):null;
-var slideNodes=[];
-var dotNodes=[];
-var activeIdx=0;
-var cdTimer=null;
-var carouselTimer=null;
-var snowRaf=null;
-var snowRunning=false;
-var videoEnded=false;
-var targetMs=Date.UTC(2027,0,1,0,0,0);
-var reduced=false;
-try{reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(_){}
-function tryPlay(){
-if(!videoEl||videoEnded||videoEl.ended||document.hidden)return;
-try{
-videoEl.muted=true;
-videoEl.defaultMuted=true;
-videoEl.playsInline=true;
-videoEl.setAttribute("muted","");
-videoEl.setAttribute("playsinline","");
-videoEl.setAttribute("webkit-playsinline","");
-var p=videoEl.play();
-if(p&&p.catch)p.catch(function(){});
-}catch(_){}
+
+var DURATIONS = [9000, 6000, 6000, 6000];
+
+var DATA = {
+  fa: {
+    dir: "rtl",
+    units: { d: "روز", h: "ساعت", m: "دقیقه", s: "ثانیه", done: "سال نو ۲۰۲۷ مبارک ✨" },
+    slides: [
+      { kind: "hero", title: "Happy New Year 2027 ✨", sub: "لحظه‌های گرم و پرموسیقی با معمار پلیر" },
+      { kind: "glass", badge: "انتشار v10.26.91 · Media3", title: "موتور صوتی حرفه‌ای و پایدار", sub: "پخش پس‌زمینه و گالری بی‌وقفه، اعلان طلایی یکپارچه، اکولایزر و اشتراک‌گذاری بومی", chips: ["Media3", "اکولایزر بومی", "اعلان طلایی"] },
+      { kind: "glass", badge: "آناهیتا · میکس هوشمند", title: "دستیار صوتی و استودیو دی‌جی آفلاین", sub: "انتخاب هوشمند آهنگ با صدای شما و میکس اختصاصی جاده بدون نیاز به اینترنت", chips: ["دستیار آناهیتا", "میکس جاده", "دی‌جی آفلاین"] },
+      { kind: "cta", badge: "همکاری و تبلیغات", title: "معماری دیجیتال و طراحی اپلیکیشن", sub: "از ایده تا محصول و دیده‌شدن برند شما · @mohammadkarami.art", cta: "تبلیغ اختصاصی و ۴زبانه در صفحه اصلی معمارپلیر · پیام بده" }
+    ]
+  },
+  en: {
+    dir: "ltr",
+    units: { d: "d", h: "h", m: "m", s: "s", done: "Happy New Year 2027 ✨" },
+    slides: [
+      { kind: "hero", title: "Happy New Year 2027 ✨", sub: "Warm winter moments, curated by Memar Player" },
+      { kind: "glass", badge: "Release v10.26.91 · Media3", title: "Pro Audio Engine Upgrade", sub: "Rock-solid Gallery & background playback, single gold notification, native EQ & multi-share", chips: ["Media3", "Native EQ", "Gold Notification"] },
+      { kind: "glass", badge: "Anahita · Smart Remix", title: "AI Voice Assistant & Offline DJ Studio", sub: "Pick tracks naturally by voice and enjoy seamless offline Road Mix playlists", chips: ["Anahita AI", "Road Mix", "Offline DJ"] },
+      { kind: "cta", badge: "Contact & Sponsorship", title: "Digital Architecture & App Design", sub: "From idea to product and brand visibility · @mohammadkarami.art", cta: "Custom 4-language banner on MemarPlayer home · Message us" }
+    ]
+  },
+  ar: {
+    dir: "rtl",
+    units: { d: "يوم", h: "س", m: "د", s: "ث", done: "عام سعيد ٢٠٢٧ ✨" },
+    slides: [
+      { kind: "hero", title: "Happy New Year 2027 ✨", sub: "لحظات شتوية دافئة مع معمار بلاير" },
+      { kind: "glass", badge: "إصدار v10.26.91 · Media3", title: "محرك صوتي احترافي ومستقر", sub: "تشغيل مستقر بالخلفية والمعرض، إشعار ذهبي موحد، معادل صوت ومشاركة أصلية", chips: ["Media3", "معادل صوت", "إشعار ذهبي"] },
+      { kind: "glass", badge: "آناهيتا · ريمكس ذكي", title: "مساعد صوتي واستوديو دي جي دون نت", sub: "اختر أغانيك بصوتك واستمتع بريمكس الطريق الذكي دون اتصال بالإنترنت", chips: ["آناهيتا AI", "ميكس الطريق", "دي جي أوفلاين"] },
+      { kind: "cta", badge: "التعاون والإعلانات", title: "العمارة الرقمية وتصميم التطبيقات", sub: "من الفكرة إلى المنتج وإبراز علامتك · @mohammadkarami.art", cta: "إعلان مخصص بـ ٤ لغات في الرئيسية · راسلنا" }
+    ]
+  },
+  de: {
+    dir: "ltr",
+    units: { d: "T", h: "Std", m: "Min", s: "Sek", done: "Frohes neues Jahr 2027 ✨" },
+    slides: [
+      { kind: "hero", title: "Happy New Year 2027 ✨", sub: "Warme Wintermomente mit Memar Player" },
+      { kind: "glass", badge: "Release v10.26.91 · Media3", title: "Stabile Pro-Audio-Engine", sub: "Zuverlässige Hintergrund- & Galeriewiedergabe, goldene Benachrichtigung & nativer EQ", chips: ["Media3", "Nativer EQ", "Multi-Share"] },
+      { kind: "glass", badge: "Anahita · Smart Remix", title: "KI-Sprachassistent & Offline-DJ-Studio", sub: "Titel per Stimme wählen und nahtlosen Offline-Road-Mix unterwegs genießen", chips: ["Anahita KI", "Road Mix", "Offline-DJ"] },
+      { kind: "cta", badge: "Kontakt & Werbung", title: "Digitale Architektur & App-Design", sub: "Von der Idee zum Produkt & Markenpräsenz · @mohammadkarami.art", cta: "4-sprachige Werbung im MemarPlayer-Home · Schreib uns" }
+    ]
+  }
+};
+
+var lang = "en";
+function pickLang(raw) {
+  if (!raw) return null;
+  var k = String(raw).toLowerCase().slice(0, 2);
+  return DATA[k] ? k : null;
 }
-if(videoEl){
-videoEl.addEventListener("ended",function(){
-videoEnded=true;
-try{videoEl.pause();}catch(_){}
+try {
+  var ql = pickLang(new URLSearchParams(location.search).get("lang"));
+  if (ql) lang = ql;
+} catch (_) {}
+
+var cardEl = document.getElementById("card");
+var slidesWrap = document.getElementById("slidesWrap");
+var dotsEl = document.getElementById("dots");
+var pbarEl = document.getElementById("pbar");
+var bgS1 = document.getElementById("bgS1");
+var bgS2 = document.getElementById("bgS2");
+var bgS3 = document.getElementById("bgS3");
+var bgS4 = document.getElementById("bgS4");
+var bgNodes = [bgS1, bgS2, bgS3, bgS4];
+var videoEl = document.getElementById("bgv");
+var canvas = document.getElementById("fx");
+var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+
+var cdEl = null;
+var slideNodes = [];
+var dotNodes = [];
+var activeIdx = 0;
+var slideStartMs = 0;
+var slideTimer = null;
+var cdTimer = null;
+var rafId = null;
+var animRunning = false;
+var hostHidden = false;
+var videoEnded = false;
+var targetMs = new Date(2027, 0, 1, 0, 0, 0).getTime(); /* local time */
+var reduced = false;
+try { reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (_) {}
+
+/* Video play-once logic: never restart after ended */
+function tryPlayVideo() {
+  if (!videoEl || videoEnded || videoEl.ended || isHidden()) return;
+  try {
+    videoEl.muted = true;
+    videoEl.defaultMuted = true;
+    videoEl.playsInline = true;
+    videoEl.setAttribute("muted", "");
+    videoEl.setAttribute("playsinline", "");
+    videoEl.setAttribute("webkit-playsinline", "");
+    var p = videoEl.play();
+    if (p && p.catch) p.catch(function () {});
+  } catch (_) {}
+}
+if (videoEl) {
+  videoEl.addEventListener("ended", function () {
+    videoEnded = true;
+    try { videoEl.pause(); } catch (_) {}
+  });
+  ["loadedmetadata", "canplay"].forEach(function (ev) {
+    videoEl.addEventListener(ev, tryPlayVideo);
+  });
+}
+
+function isHidden() {
+  return !!(document.hidden || hostHidden);
+}
+
+function postOpenActions() {
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "openActions" }, "*");
+    }
+  } catch (_) {}
+}
+
+function el(tag, cls, txt) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (txt !== undefined && txt !== null) n.textContent = txt;
+  return n;
+}
+
+function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+function renderCountdown() {
+  if (!cdEl) return;
+  var cfg = DATA[lang] || DATA.en;
+  var diff = targetMs - Date.now();
+  if (diff <= 0) {
+    cdEl.classList.add("celebrate");
+    cdEl.textContent = cfg.units.done;
+    if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
+    return;
+  }
+  cdEl.classList.remove("celebrate");
+  var sec = Math.floor(diff / 1000);
+  var days = Math.floor(sec / 86400); sec %= 86400;
+  var hrs = Math.floor(sec / 3600); sec %= 3600;
+  var mins = Math.floor(sec / 60);
+  var secs = sec % 60;
+  var u = cfg.units;
+  cdEl.textContent = "";
+  var parts = [[days, u.d], [hrs, u.h], [mins, u.m], [secs, u.s]];
+  for (var i = 0; i < parts.length; i++) {
+    if (i > 0) cdEl.appendChild(el("span", "cd-sep", "·"));
+    var it = el("span", "cd-item");
+    it.appendChild(el("span", "cd-num", pad(parts[i][0])));
+    it.appendChild(el("span", "cd-unit", parts[i][1]));
+    cdEl.appendChild(it);
+  }
+}
+
+function buildSlides() {
+  var cfg = DATA[lang] || DATA.en;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = cfg.dir;
+  slidesWrap.textContent = "";
+  dotsEl.textContent = "";
+  slideNodes = [];
+  dotNodes = [];
+  cdEl = null;
+
+  cfg.slides.forEach(function (item, idx) {
+    var s = el("div", "slide " + (item.kind === "hero" ? "s1-layout" : "glass-layout") + (idx === activeIdx ? " active" : ""));
+    if (item.kind === "hero") {
+      cdEl = el("div", "cd-pill");
+      cdEl.setAttribute("aria-live", "polite");
+      s.appendChild(cdEl);
+      var txtBox = el("div");
+      txtBox.appendChild(el("div", "s-title", item.title));
+      txtBox.appendChild(el("div", "s-sub", item.sub));
+      s.appendChild(txtBox);
+    } else if (item.kind === "glass") {
+      var b = el("div", "badge-pill");
+      b.appendChild(el("span", "badge-dot"));
+      b.appendChild(el("span", "", item.badge));
+      s.appendChild(b);
+      s.appendChild(el("div", "s-title gold", item.title));
+      s.appendChild(el("div", "s-sub", item.sub));
+      if (item.chips && item.chips.length) {
+        var cw = el("div", "chips");
+        item.chips.forEach(function (c) { cw.appendChild(el("span", "chip", c)); });
+        s.appendChild(cw);
+      }
+    } else {
+      var b4 = el("div", "badge-pill");
+      b4.appendChild(el("span", "badge-dot"));
+      b4.appendChild(el("span", "", item.badge));
+      s.appendChild(b4);
+      s.appendChild(el("div", "s-title gold", item.title));
+      s.appendChild(el("div", "s-sub", item.sub));
+      var cta = el("button", "cta-pill", item.cta);
+      cta.type = "button";
+      cta.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        postOpenActions();
+      });
+      s.appendChild(cta);
+    }
+    slidesWrap.appendChild(s);
+    slideNodes.push(s);
+
+    var d = el("button", "dot" + (idx === activeIdx ? " active" : ""));
+    d.type = "button";
+    d.setAttribute("role", "tab");
+    d.setAttribute("aria-label", "Slide " + (idx + 1));
+    d.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      setSlide(idx, true);
+    });
+    dotsEl.appendChild(d);
+    dotNodes.push(d);
+  });
+
+  renderCountdown();
+}
+
+/* ================= Canvas 2D Cinema FX ================= */
+var cw = 360, ch = 150, dpr = 1;
+var flakes = [];
+var smokePuffs = [];
+var smokeSpawnAcc = 0;
+var sparkles = [];
+var santaState = { active: false, x: -120, y: 28, speed: 0, alpha: 1, done: false };
+var lastFrameMs = 0;
+var timeSec = 0;
+
+function mapNormToCanvas(nx, ny) {
+  var vw = (videoEl && videoEl.videoWidth) || 1280;
+  var vh = (videoEl && videoEl.videoHeight) || 720;
+  var vr = vw / vh;
+  var cr = cw / Math.max(1, ch);
+  var rw, rh, ox, oy;
+  if (cr > vr) {
+    rw = cw;
+    rh = cw / vr;
+    ox = 0;
+    oy = (ch - rh) * 0.5;
+  } else {
+    rh = ch;
+    rw = ch * vr;
+    ox = (cw - rw) * 0.5;
+    oy = 0;
+  }
+  return { x: ox + nx * rw, y: oy + ny * rh, s: Math.min(rw, rh) };
+}
+
+function resizeCanvas() {
+  if (!canvas || !ctx) return;
+  var rect = canvas.getBoundingClientRect();
+  cw = Math.max(1, Math.round(rect.width || window.innerWidth || 360));
+  ch = Math.max(1, Math.round(rect.height || 150));
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(cw * dpr);
+  canvas.height = Math.round(ch * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function initFlakes() {
+  flakes = [];
+  for (var i = 0; i < 42; i++) {
+    var layer = i % 3;
+    flakes.push({
+      layer: layer,
+      x: Math.random() * cw,
+      y: Math.random() * ch,
+      r: layer === 0 ? (0.8 + Math.random() * 0.6) : layer === 1 ? (1.3 + Math.random() * 0.8) : (2.2 + Math.random() * 1.4),
+      vy: layer === 0 ? (10 + Math.random() * 9) : layer === 1 ? (19 + Math.random() * 13) : (28 + Math.random() * 18),
+      drift: layer === 0 ? 7 : layer === 1 ? 13 : 19,
+      phase: Math.random() * Math.PI * 2,
+      alpha: layer === 0 ? (0.28 + Math.random() * 0.22) : layer === 1 ? (0.45 + Math.random() * 0.25) : (0.50 + Math.random() * 0.24)
+    });
+  }
+}
+
+function initSparkles() {
+  sparkles = [];
+  for (var i = 0; i < 16; i++) {
+    sparkles.push({
+      x: Math.random() * cw,
+      y: Math.random() * ch * 0.65,
+      r: 0.9 + Math.random() * 1.4,
+      phase: Math.random() * Math.PI * 2,
+      speed: 1.5 + Math.random() * 2.2
+    });
+  }
+}
+
+function triggerSantaOnce() {
+  if (reduced) return;
+  var startX = -110;
+  var endX = cw + 120;
+  var dist = endX - startX;
+  santaState.active = true;
+  santaState.done = false;
+  santaState.x = startX;
+  santaState.y = Math.max(18, Math.min(ch * CALIB.santaY, 34));
+  santaState.speed = dist / 7.8;
+  santaState.alpha = 0;
+}
+
+function drawSanta(sx, sy, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(sx, sy);
+
+  var grad = ctx.createLinearGradient(-56, 4, 2, 0);
+  grad.addColorStop(0, "rgba(253,224,71,0)");
+  grad.addColorStop(0.65, "rgba(253,224,71,0.22)");
+  grad.addColorStop(1, "rgba(254,240,138,0.52)");
+  ctx.strokeStyle = grad;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(-54, 5);
+  ctx.quadraticCurveTo(-24, -1, 4, 3);
+  ctx.stroke();
+
+  for (var sp = 0; sp < 5; sp++) {
+    var tx = -12 - sp * 10;
+    var ty = 2 + Math.sin(timeSec * 6 + sp * 1.7) * 2.5;
+    ctx.fillStyle = "rgba(254,240,138," + (0.6 - sp * 0.1).toFixed(2) + ")";
+    ctx.beginPath();
+    ctx.arc(tx, ty, 1.2 - sp * 0.15, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.fillStyle = "#0b1220";
+  ctx.strokeStyle = "rgba(253,224,71,0.55)";
+  ctx.lineWidth = 0.7;
+
+  ctx.beginPath();
+  ctx.moveTo(0, 8);
+  ctx.lineTo(18, 8);
+  ctx.quadraticCurveTo(22, 8, 22, 4);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(2, 6);
+  ctx.lineTo(17, 6);
+  ctx.quadraticCurveTo(20, 1, 15, 1);
+  ctx.lineTo(5, 1);
+  ctx.quadraticCurveTo(2, 2, 2, 6);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(8.5, -1.5, 2.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(6.5, -3);
+  ctx.lineTo(10.5, -3);
+  ctx.lineTo(5.5, -6.5);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle = "rgba(248,250,252,0.45)";
+  ctx.lineWidth = 0.5;
+  ctx.beginPath();
+  ctx.moveTo(16, 1.5);
+  ctx.lineTo(31, 0);
+  ctx.lineTo(43, -1);
+  ctx.stroke();
+
+  var bob1 = Math.sin(timeSec * 7.5) * 1.1;
+  var bob2 = Math.sin(timeSec * 7.5 + 1.4) * 1.1;
+  function deer(dx, dy) {
+    ctx.fillStyle = "#0b1220";
+    ctx.beginPath();
+    ctx.ellipse(dx, dy, 4.2, 2.0, -0.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(dx + 4.3, dy - 2.3, 1.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(248,250,252,0.42)";
+    ctx.lineWidth = 0.55;
+    ctx.beginPath();
+    ctx.moveTo(dx + 4.4, dy - 3.3);
+    ctx.lineTo(dx + 5.8, dy - 5.4);
+    ctx.moveTo(dx + 4.4, dy - 3.3);
+    ctx.lineTo(dx + 3.2, dy - 5.2);
+    ctx.moveTo(dx - 2.5, dy + 1.5);
+    ctx.lineTo(dx - 3.8, dy + 4.2);
+    ctx.moveTo(dx + 2.2, dy + 1.5);
+    ctx.lineTo(dx + 3.4, dy + 4.0);
+    ctx.stroke();
+  }
+  deer(30, 0.5 + bob1);
+  deer(43, -1.0 + bob2);
+  ctx.fillStyle = "rgba(255,107,107,0.85)";
+  ctx.beginPath();
+  ctx.arc(48.6, -3.1 + bob2, 0.9, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function drawFrame(nowMs) {
+  if (!animRunning || !ctx) return;
+  if (!lastFrameMs) lastFrameMs = nowMs;
+  var dt = Math.min(0.05, Math.max(0.001, (nowMs - lastFrameMs) / 1000));
+  lastFrameMs = nowMs;
+  timeSec += dt;
+
+  ctx.clearRect(0, 0, cw, ch);
+
+  if (activeIdx === 0) {
+    /* 1. Organic warm twinkling halos on calibrated cabin lights */
+    for (var l = 0; l < CALIB.lights.length; l++) {
+      var L = CALIB.lights[l];
+      var pos = mapNormToCanvas(L.x, L.y);
+      var rad = L.r * pos.s;
+      var breathe = 0.72 + 0.28 * Math.sin(timeSec * L.speed + L.phase) + 0.10 * Math.sin(timeSec * L.speed * 2.3 + L.phase * 1.4);
+      var a = L.base * Math.max(0.45, Math.min(1.15, breathe));
+      var g = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, rad);
+      g.addColorStop(0, "rgba(255,222,130," + a.toFixed(3) + ")");
+      g.addColorStop(0.45, "rgba(255,178,64," + (a * 0.45).toFixed(3) + ")");
+      g.addColorStop(1, "rgba(255,160,40,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    /* 2. Continuous rising chimney smoke */
+    smokeSpawnAcc += dt;
+    var chPos = mapNormToCanvas(CALIB.chimneyX, CALIB.chimneyY);
+    if (smokeSpawnAcc >= 0.26) {
+      smokeSpawnAcc = 0;
+      if (smokePuffs.length < 22) {
+        smokePuffs.push({
+          x: chPos.x + (Math.random() - 0.5) * 3,
+          y: chPos.y,
+          r: 4 + Math.random() * 2.5,
+          life: 0,
+          maxLife: 3.8 + Math.random() * 1.4,
+          driftSeed: Math.random() * Math.PI * 2,
+          vx: -6 - Math.random() * 6,
+          vy: -11 - Math.random() * 5
+        });
+      }
+    }
+    for (var s = smokePuffs.length - 1; s >= 0; s--) {
+      var p = smokePuffs[s];
+      p.life += dt;
+      if (p.life >= p.maxLife) {
+        smokePuffs.splice(s, 1);
+        continue;
+      }
+      var t = p.life / p.maxLife;
+      p.x += (p.vx + Math.sin(timeSec * 1.1 + p.driftSeed + t * 3) * 4.5) * dt;
+      p.y += p.vy * dt;
+      p.r += 4.2 * dt;
+      var sa = Math.sin(t * Math.PI) * 0.24 * (1 - t * 0.45);
+      var sg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+      sg.addColorStop(0, "rgba(226,232,240," + sa.toFixed(3) + ")");
+      sg.addColorStop(0.55, "rgba(203,213,225," + (sa * 0.45).toFixed(3) + ")");
+      sg.addColorStop(1, "rgba(203,213,225,0)");
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    /* 3. One-pass Santa & sleigh across upper night sky */
+    if (santaState.active && !santaState.done) {
+      santaState.x += santaState.speed * dt;
+      var prog = (santaState.x + 110) / (cw + 230);
+      var edgeFade = prog < 0.12 ? prog / 0.12 : prog > 0.88 ? (1 - prog) / 0.12 : 1;
+      santaState.alpha = Math.max(0, Math.min(0.88, edgeFade * 0.88));
+      var sy = santaState.y + Math.sin(prog * Math.PI) * -5;
+      drawSanta(santaState.x, sy, santaState.alpha);
+      if (santaState.x > cw + 120) {
+        santaState.active = false;
+        santaState.done = true;
+      }
+    }
+
+    /* 4. Celebratory sparkle after New Year 2027 countdown hits zero */
+    if (Date.now() >= targetMs) {
+      for (var k = 0; k < sparkles.length; k++) {
+        var sp = sparkles[k];
+        var tw = 0.25 + 0.75 * Math.max(0, Math.sin(timeSec * sp.speed + sp.phase));
+        ctx.fillStyle = "rgba(254,240,138," + (tw * 0.65).toFixed(2) + ")";
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r * (0.6 + tw * 0.5), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  /* 5. Continuous 3-layer parallax snowfall */
+  for (var i = 0; i < flakes.length; i++) {
+    var f = flakes[i];
+    f.phase += dt * 1.1;
+    f.y += f.vy * dt;
+    f.x += (Math.sin(f.phase) * f.drift + 6) * dt;
+    if (f.y > ch + 6) { f.y = -6; f.x = Math.random() * cw; }
+    if (f.x > cw + 6) f.x = -6;
+    if (f.x < -6) f.x = cw + 6;
+    if (f.layer === 2) {
+      var bg = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.6);
+      bg.addColorStop(0, "rgba(255,255,255," + f.alpha.toFixed(2) + ")");
+      bg.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r * 1.6, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillStyle = "rgba(255,255,255," + f.alpha.toFixed(2) + ")";
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  if (!reduced && slideStartMs > 0) {
+    var dur = DURATIONS[activeIdx] || 6000;
+    var pct = Math.min(100, Math.max(0, ((nowMs - slideStartMs) / dur) * 100));
+    pbarEl.style.width = pct.toFixed(1) + "%";
+  }
+
+  rafId = requestAnimationFrame(drawFrame);
+}
+
+function startAnim() {
+  if (reduced || !ctx || animRunning) return;
+  resizeCanvas();
+  if (!flakes.length) initFlakes();
+  if (!sparkles.length) initSparkles();
+  lastFrameMs = 0;
+  animRunning = true;
+  rafId = requestAnimationFrame(drawFrame);
+}
+
+function stopAnim() {
+  animRunning = false;
+  if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+}
+
+/* ================= Carousel Control ================= */
+function scheduleNextSlide() {
+  if (slideTimer) { clearTimeout(slideTimer); slideTimer = null; }
+  if (reduced || isHidden()) return;
+  var dur = DURATIONS[activeIdx] || 6000;
+  slideStartMs = performance.now ? performance.now() : Date.now();
+  pbarEl.style.width = "0%";
+  slideTimer = setTimeout(function () {
+    setSlide(activeIdx + 1, true);
+  }, dur);
+}
+
+function setSlide(idx, userOrAuto) {
+  var nextIdx = (idx + slideNodes.length) % slideNodes.length;
+  var enteringS1 = (nextIdx === 0 && (activeIdx !== 0 || (!santaState.active && !santaState.done)));
+  activeIdx = nextIdx;
+  slideNodes.forEach(function (n, i) { n.classList.toggle("active", i === activeIdx); });
+  dotNodes.forEach(function (n, i) { n.classList.toggle("active", i === activeIdx); });
+  bgNodes.forEach(function (n, i) { n.classList.toggle("active", i === activeIdx); });
+  if (canvas) canvas.classList.toggle("dim", activeIdx !== 0);
+  if (enteringS1) triggerSantaOnce();
+  if (userOrAuto) scheduleNextSlide();
+}
+
+function startAll() {
+  if (isHidden()) return;
+  renderCountdown();
+  if (!cdTimer && Date.now() < targetMs) {
+    cdTimer = setInterval(renderCountdown, 1000);
+  }
+  if (activeIdx === 0 && !santaState.active && !santaState.done) {
+    triggerSantaOnce();
+  }
+  scheduleNextSlide();
+  startAnim();
+  tryPlayVideo();
+}
+
+function stopAll() {
+  if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
+  if (slideTimer) { clearTimeout(slideTimer); slideTimer = null; }
+  stopAnim();
+  if (videoEl) { try { videoEl.pause(); } catch (_) {} }
+}
+
+/* Swipe vs Tap handling */
+var touchStartX = 0, touchStartY = 0;
+cardEl.addEventListener("pointerdown", function (e) {
+  touchStartX = e.clientX;
+  touchStartY = e.clientY;
+}, { passive: true });
+
+cardEl.addEventListener("pointerup", function (e) {
+  var dx = e.clientX - touchStartX;
+  var dy = e.clientY - touchStartY;
+  if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    var isRtl = (DATA[lang] || DATA.en).dir === "rtl";
+    if (isRtl) {
+      setSlide(dx > 0 ? activeIdx + 1 : activeIdx - 1, true);
+    } else {
+      setSlide(dx < 0 ? activeIdx + 1 : activeIdx - 1, true);
+    }
+    return;
+  }
+  if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
+    postOpenActions();
+  }
+}, { passive: true });
+
+/* Incoming host postMessage contract: lang, theme, visibilitychange */
+window.addEventListener("message", function (ev) {
+  var data = ev && ev.data;
+  if (!data || typeof data !== "object") return;
+  if (data.type === "lang") {
+    var nl = pickLang(data.lang || data.value);
+    if (nl && nl !== lang) {
+      lang = nl;
+      buildSlides();
+      scheduleNextSlide();
+    }
+  } else if (data.type === "theme") {
+    var isLight = data.theme === "light" || data.value === "light";
+    cardEl.classList.toggle("light-theme", isLight);
+  } else if (data.type === "visibilitychange") {
+    hostHidden = !!(data.hidden || data.value === true || data.visible === false);
+    if (isHidden()) stopAll(); else startAll();
+  }
 });
-["loadedmetadata","canplay"].forEach(function(ev){
-videoEl.addEventListener(ev,tryPlay);
+
+document.addEventListener("visibilitychange", function () {
+  if (isHidden()) stopAll(); else startAll();
 });
-}
-document.addEventListener("DOMContentLoaded",tryPlay);
-window.addEventListener("pageshow",tryPlay);
-cfg.slides.forEach(function(item,idx){
-var s=document.createElement("div");
-s.className="slide"+(idx===0?" active":"");
-var t=document.createElement("div");
-t.className="slide-title";
-t.textContent=item.t;
-var sub=document.createElement("div");
-sub.className="slide-sub";
-sub.textContent=item.s;
-s.appendChild(t);
-s.appendChild(sub);
-slidesEl.appendChild(s);
-slideNodes.push(s);
-var d=document.createElement("button");
-d.type="button";
-d.className="dot"+(idx===0?" active":"");
-d.setAttribute("role","tab");
-d.setAttribute("aria-label","Slide "+(idx+1));
-d.addEventListener("click",function(){setSlide(idx);if(!document.hidden&&!reduced){restartCarousel();}});
-dotsEl.appendChild(d);
-dotNodes.push(d);
-});
-var flakes=[];
-var cw=360,ch=150;
-function resizeSnow(){
-if(!canvas||!ctx)return;
-var rect=canvas.getBoundingClientRect();
-cw=Math.max(1,Math.round(rect.width||window.innerWidth||360));
-ch=Math.max(1,Math.round(rect.height||150));
-var dpr=Math.min(window.devicePixelRatio||1,2);
-canvas.width=cw*dpr;
-canvas.height=ch*dpr;
-ctx.setTransform(dpr,0,0,dpr,0,0);
-}
-function initFlakes(){
-flakes=[];
-var total=36;
-for(var i=0;i<total;i++){
-var layer=i%3;
-flakes.push({
-x:Math.random()*cw,
-y:Math.random()*ch,
-r:layer===0?(0.9+Math.random()*0.7):layer===1?(1.4+Math.random()*0.9):(2.1+Math.random()*1.1),
-vy:layer===0?(0.18+Math.random()*0.18):layer===1?(0.30+Math.random()*0.24):(0.44+Math.random()*0.28),
-drift:layer===0?0.12:layer===1?0.22:0.32,
-phase:Math.random()*Math.PI*2,
-alpha:layer===0?(0.32+Math.random()*0.26):layer===1?(0.48+Math.random()*0.28):(0.60+Math.random()*0.28)
-});
-}
-}
-function drawSnow(){
-if(!snowRunning||!ctx)return;
-ctx.clearRect(0,0,cw,ch);
-for(var i=0;i<flakes.length;i++){
-var f=flakes[i];
-f.phase+=0.012;
-f.y+=f.vy;
-f.x+=Math.sin(f.phase)*f.drift+0.08;
-if(f.y>ch+4){f.y=-4;f.x=Math.random()*cw;}
-if(f.x>cw+4)f.x=-4;
-if(f.x<-4)f.x=cw+4;
-ctx.beginPath();
-ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
-ctx.fillStyle="rgba(255,255,255,"+f.alpha.toFixed(2)+")";
-ctx.fill();
-}
-snowRaf=requestAnimationFrame(drawSnow);
-}
-function startSnow(){
-if(reduced||!ctx||snowRunning)return;
-resizeSnow();
-if(!flakes.length)initFlakes();
-snowRunning=true;
-snowRaf=requestAnimationFrame(drawSnow);
-}
-function stopSnow(){
-snowRunning=false;
-if(snowRaf){cancelAnimationFrame(snowRaf);snowRaf=null;}
-}
-window.addEventListener("resize",function(){if(!reduced)resizeSnow();});
-function setSlide(idx){
-activeIdx=(idx+slideNodes.length)%slideNodes.length;
-slideNodes.forEach(function(el,i){el.classList.toggle("active",i===activeIdx);});
-dotNodes.forEach(function(el,i){el.classList.toggle("active",i===activeIdx);});
-}
-function pad(n){return n<10?"0"+n:String(n);}
-function mkItem(val,lbl){
-var it=document.createElement("span");
-it.className="cd-item";
-var n=document.createElement("span");
-n.className="cd-num";
-n.textContent=pad(val);
-var u=document.createElement("span");
-u.className="cd-unit";
-u.textContent=lbl;
-it.appendChild(n);
-it.appendChild(u);
-return it;
-}
-function mkSep(){
-var sp=document.createElement("span");
-sp.className="cd-sep";
-sp.textContent="·";
-return sp;
-}
-function renderCountdown(){
-var diff=targetMs-Date.now();
-if(diff<=0){
-cdEl.textContent=cfg.units.done;
-if(cdTimer){clearInterval(cdTimer);cdTimer=null;}
-return;
-}
-var sec=Math.floor(diff/1000);
-var days=Math.floor(sec/86400);sec%=86400;
-var hrs=Math.floor(sec/3600);sec%=3600;
-var mins=Math.floor(sec/60);var secs=sec%60;
-var u=cfg.units;
-cdEl.textContent="";
-cdEl.appendChild(mkItem(days,u.d));
-cdEl.appendChild(mkSep());
-cdEl.appendChild(mkItem(hrs,u.h));
-cdEl.appendChild(mkSep());
-cdEl.appendChild(mkItem(mins,u.m));
-cdEl.appendChild(mkSep());
-cdEl.appendChild(mkItem(secs,u.s));
-}
-function stopTimers(){
-if(cdTimer){clearInterval(cdTimer);cdTimer=null;}
-if(carouselTimer){clearInterval(carouselTimer);carouselTimer=null;}
-}
-function restartCarousel(){
-if(carouselTimer){clearInterval(carouselTimer);carouselTimer=null;}
-if(!reduced){carouselTimer=setInterval(function(){setSlide(activeIdx+1);},5000);}
-}
-function start(){
-renderCountdown();
-if(!cdTimer&&Date.now()<targetMs){cdTimer=setInterval(renderCountdown,1000);}
-restartCarousel();
-startSnow();
-tryPlay();
-}
-function handleVisibility(){
-if(document.hidden){
-stopTimers();
-stopSnow();
-if(videoEl){try{videoEl.pause();}catch(_){}}
-}else{
-start();
-}
-}
-document.addEventListener("visibilitychange",handleVisibility);
-if(!document.hidden){start();}
+window.addEventListener("pagehide", stopAll);
+window.addEventListener("pageshow", function () { if (!isHidden()) startAll(); });
+window.addEventListener("resize", function () { if (!reduced) resizeCanvas(); });
+
+/* Boot */
+buildSlides();
+if (!isHidden()) startAll();
 })();
 </script>
 </body>
