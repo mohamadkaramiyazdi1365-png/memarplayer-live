@@ -13,9 +13,7 @@ html,body{width:100%;min-width:100%;height:150px;max-height:150px;margin:0;paddi
 .bg-layer{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .65s ease;pointer-events:none;z-index:0}
 .bg-layer.active{opacity:1}
 .bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none}
-.scrim-s1{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-html[dir="ltr"] .scrim-s1{background:linear-gradient(90deg,rgba(7,13,26,.90) 0%,rgba(9,16,32,.74) 40%,rgba(9,16,32,.20) 68%,rgba(9,16,32,.04) 100%),radial-gradient(circle at 80% 66%,rgba(245,184,46,.14) 0%,rgba(245,184,46,0) 48%)}
-html[dir="rtl"] .scrim-s1{background:linear-gradient(270deg,rgba(7,13,26,.90) 0%,rgba(9,16,32,.74) 40%,rgba(9,16,32,.20) 68%,rgba(9,16,32,.04) 100%),radial-gradient(circle at 20% 66%,rgba(245,184,46,.14) 0%,rgba(245,184,46,0) 48%)}
+.scrim-s1{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;background:linear-gradient(to top,rgba(4,7,15,.62) 0%,rgba(4,7,15,.20) 42%,rgba(4,7,15,.06) 100%)}
 .fx-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:2;opacity:1;transition:opacity .5s ease}
 .fx-canvas.dim{opacity:.22}
 /* Glass backdrops for Slides 2, 3, 4 */
@@ -53,6 +51,7 @@ html[dir="ltr"] .slide{direction:ltr;text-align:left}
 .s-title{font-size:13.5px;font-weight:800;line-height:1.25;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.68);letter-spacing:-.1px}
 .s-title.gold{color:#fef3c7}
 .s-sub{font-size:10px;font-weight:400;line-height:1.38;color:rgba(241,245,249,.92);text-shadow:0 1px 5px rgba(0,0,0,.68);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.s1-layout .s-title,.s1-layout .s-sub{text-shadow:0 1px 10px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.72)}
 /* Feature chips */
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:1px}
 .chip{font-size:8.5px;font-weight:600;color:#e2e8f0;background:rgba(255,255,255,.08);border:1px solid rgba(245,184,46,.28);padding:2px 6.5px;border-radius:6px;white-space:nowrap}
@@ -105,9 +104,10 @@ html[dir="rtl"] .progress-bar{transform-origin:right center;margin-left:auto}
 
 /* Calibrated normalized coordinates on 16:9 poster/video (1344x756 / 1280x720) */
 var CALIB = {
-  chimneyX: 0.835,
-  chimneyY: 0.348,
-  santaY: 0.19, /* visible upper night-sky band in cover-cropped banner */
+  chimneys: [
+    { x: 0.675, y: 0.372, rate: 0.30, vx: -4.2, vy: -9.8, maxLife: 3.4 }, /* left-center chimney */
+    { x: 0.850, y: 0.342, rate: 0.28, vx: -5.0, vy: -10.6, maxLife: 3.6 } /* right chimney */
+  ],
   lights: [
     { x: 0.744, y: 0.680, r: 0.048, phase: 0.0, speed: 0.90, base: 0.24 },
     { x: 0.752, y: 0.549, r: 0.036, phase: 1.1, speed: 1.10, base: 0.22 },
@@ -347,9 +347,8 @@ function buildSlides() {
 var cw = 360, ch = 150, dpr = 1;
 var flakes = [];
 var smokePuffs = [];
-var smokeSpawnAcc = 0;
+var smokeSpawnAcc = [0, 0];
 var sparkles = [];
-var santaState = { active: false, x: -120, y: 28, speed: 0, alpha: 1, done: false };
 var lastFrameMs = 0;
 var timeSec = 0;
 
@@ -414,114 +413,6 @@ function initSparkles() {
   }
 }
 
-function triggerSantaOnce() {
-  if (reduced) return;
-  var startX = -110;
-  var endX = cw + 120;
-  var dist = endX - startX;
-  santaState.active = true;
-  santaState.done = false;
-  santaState.x = startX;
-  santaState.y = Math.max(18, Math.min(ch * CALIB.santaY, 34));
-  santaState.speed = dist / 7.8;
-  santaState.alpha = 0;
-}
-
-function drawSanta(sx, sy, alpha) {
-  ctx.save();
-  ctx.globalAlpha = alpha;
-  ctx.translate(sx, sy);
-
-  var grad = ctx.createLinearGradient(-56, 4, 2, 0);
-  grad.addColorStop(0, "rgba(253,224,71,0)");
-  grad.addColorStop(0.65, "rgba(253,224,71,0.22)");
-  grad.addColorStop(1, "rgba(254,240,138,0.52)");
-  ctx.strokeStyle = grad;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(-54, 5);
-  ctx.quadraticCurveTo(-24, -1, 4, 3);
-  ctx.stroke();
-
-  for (var sp = 0; sp < 5; sp++) {
-    var tx = -12 - sp * 10;
-    var ty = 2 + Math.sin(timeSec * 6 + sp * 1.7) * 2.5;
-    ctx.fillStyle = "rgba(254,240,138," + (0.6 - sp * 0.1).toFixed(2) + ")";
-    ctx.beginPath();
-    ctx.arc(tx, ty, 1.2 - sp * 0.15, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  ctx.fillStyle = "#0b1220";
-  ctx.strokeStyle = "rgba(253,224,71,0.55)";
-  ctx.lineWidth = 0.7;
-
-  ctx.beginPath();
-  ctx.moveTo(0, 8);
-  ctx.lineTo(18, 8);
-  ctx.quadraticCurveTo(22, 8, 22, 4);
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.moveTo(2, 6);
-  ctx.lineTo(17, 6);
-  ctx.quadraticCurveTo(20, 1, 15, 1);
-  ctx.lineTo(5, 1);
-  ctx.quadraticCurveTo(2, 2, 2, 6);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.beginPath();
-  ctx.arc(8.5, -1.5, 2.2, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(6.5, -3);
-  ctx.lineTo(10.5, -3);
-  ctx.lineTo(5.5, -6.5);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.strokeStyle = "rgba(248,250,252,0.45)";
-  ctx.lineWidth = 0.5;
-  ctx.beginPath();
-  ctx.moveTo(16, 1.5);
-  ctx.lineTo(31, 0);
-  ctx.lineTo(43, -1);
-  ctx.stroke();
-
-  var bob1 = Math.sin(timeSec * 7.5) * 1.1;
-  var bob2 = Math.sin(timeSec * 7.5 + 1.4) * 1.1;
-  function deer(dx, dy) {
-    ctx.fillStyle = "#0b1220";
-    ctx.beginPath();
-    ctx.ellipse(dx, dy, 4.2, 2.0, -0.1, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(dx + 4.3, dy - 2.3, 1.3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(248,250,252,0.42)";
-    ctx.lineWidth = 0.55;
-    ctx.beginPath();
-    ctx.moveTo(dx + 4.4, dy - 3.3);
-    ctx.lineTo(dx + 5.8, dy - 5.4);
-    ctx.moveTo(dx + 4.4, dy - 3.3);
-    ctx.lineTo(dx + 3.2, dy - 5.2);
-    ctx.moveTo(dx - 2.5, dy + 1.5);
-    ctx.lineTo(dx - 3.8, dy + 4.2);
-    ctx.moveTo(dx + 2.2, dy + 1.5);
-    ctx.lineTo(dx + 3.4, dy + 4.0);
-    ctx.stroke();
-  }
-  deer(30, 0.5 + bob1);
-  deer(43, -1.0 + bob2);
-  ctx.fillStyle = "rgba(255,107,107,0.85)";
-  ctx.beginPath();
-  ctx.arc(48.6, -3.1 + bob2, 0.9, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.restore();
-}
-
 function drawFrame(nowMs) {
   if (!animRunning || !ctx) return;
   if (!lastFrameMs) lastFrameMs = nowMs;
@@ -549,22 +440,25 @@ function drawFrame(nowMs) {
       ctx.fill();
     }
 
-    /* 2. Continuous rising chimney smoke */
-    smokeSpawnAcc += dt;
-    var chPos = mapNormToCanvas(CALIB.chimneyX, CALIB.chimneyY);
-    if (smokeSpawnAcc >= 0.26) {
-      smokeSpawnAcc = 0;
-      if (smokePuffs.length < 22) {
-        smokePuffs.push({
-          x: chPos.x + (Math.random() - 0.5) * 3,
-          y: chPos.y,
-          r: 4 + Math.random() * 2.5,
-          life: 0,
-          maxLife: 3.8 + Math.random() * 1.4,
-          driftSeed: Math.random() * Math.PI * 2,
-          vx: -6 - Math.random() * 6,
-          vy: -11 - Math.random() * 5
-        });
+    /* 2. Continuous rising smoke on both calibrated chimneys (identical in all 4 languages) */
+    for (var ci = 0; ci < CALIB.chimneys.length; ci++) {
+      var chCfg = CALIB.chimneys[ci];
+      smokeSpawnAcc[ci] = (smokeSpawnAcc[ci] || 0) + dt;
+      if (smokeSpawnAcc[ci] >= chCfg.rate) {
+        smokeSpawnAcc[ci] = 0;
+        if (smokePuffs.length < 38) {
+          var chPos = mapNormToCanvas(chCfg.x, chCfg.y);
+          smokePuffs.push({
+            x: chPos.x + (Math.random() - 0.5) * 2.5,
+            y: chPos.y,
+            r: 3.4 + Math.random() * 2.0,
+            life: 0,
+            maxLife: chCfg.maxLife + Math.random() * 1.1,
+            driftSeed: Math.random() * Math.PI * 2,
+            vx: chCfg.vx - Math.random() * 3.8,
+            vy: chCfg.vy - Math.random() * 3.6
+          });
+        }
       }
     }
     for (var s = smokePuffs.length - 1; s >= 0; s--) {
@@ -575,32 +469,18 @@ function drawFrame(nowMs) {
         continue;
       }
       var t = p.life / p.maxLife;
-      p.x += (p.vx + Math.sin(timeSec * 1.1 + p.driftSeed + t * 3) * 4.5) * dt;
+      p.x += (p.vx + Math.sin(timeSec * 1.15 + p.driftSeed + t * 2.8) * 3.8) * dt;
       p.y += p.vy * dt;
-      p.r += 4.2 * dt;
-      var sa = Math.sin(t * Math.PI) * 0.24 * (1 - t * 0.45);
+      p.r += 3.6 * dt;
+      var sa = Math.sin(t * Math.PI) * 0.32 * (1 - t * 0.42);
       var sg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-      sg.addColorStop(0, "rgba(226,232,240," + sa.toFixed(3) + ")");
-      sg.addColorStop(0.55, "rgba(203,213,225," + (sa * 0.45).toFixed(3) + ")");
-      sg.addColorStop(1, "rgba(203,213,225,0)");
+      sg.addColorStop(0, "rgba(250,246,238," + sa.toFixed(3) + ")");
+      sg.addColorStop(0.50, "rgba(232,232,236," + (sa * 0.48).toFixed(3) + ")");
+      sg.addColorStop(1, "rgba(218,224,232,0)");
       ctx.fillStyle = sg;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
-    }
-
-    /* 3. One-pass Santa & sleigh across upper night sky */
-    if (santaState.active && !santaState.done) {
-      santaState.x += santaState.speed * dt;
-      var prog = (santaState.x + 110) / (cw + 230);
-      var edgeFade = prog < 0.12 ? prog / 0.12 : prog > 0.88 ? (1 - prog) / 0.12 : 1;
-      santaState.alpha = Math.max(0, Math.min(0.88, edgeFade * 0.88));
-      var sy = santaState.y + Math.sin(prog * Math.PI) * -5;
-      drawSanta(santaState.x, sy, santaState.alpha);
-      if (santaState.x > cw + 120) {
-        santaState.active = false;
-        santaState.done = true;
-      }
     }
 
     /* 4. Celebratory sparkle after New Year 2027 countdown hits zero */
@@ -678,14 +558,11 @@ function scheduleNextSlide() {
 }
 
 function setSlide(idx, userOrAuto) {
-  var nextIdx = (idx + slideNodes.length) % slideNodes.length;
-  var enteringS1 = (nextIdx === 0 && (activeIdx !== 0 || (!santaState.active && !santaState.done)));
-  activeIdx = nextIdx;
+  activeIdx = (idx + slideNodes.length) % slideNodes.length;
   slideNodes.forEach(function (n, i) { n.classList.toggle("active", i === activeIdx); });
   dotNodes.forEach(function (n, i) { n.classList.toggle("active", i === activeIdx); });
   bgNodes.forEach(function (n, i) { n.classList.toggle("active", i === activeIdx); });
   if (canvas) canvas.classList.toggle("dim", activeIdx !== 0);
-  if (enteringS1) triggerSantaOnce();
   if (userOrAuto) scheduleNextSlide();
 }
 
@@ -694,9 +571,6 @@ function startAll() {
   renderCountdown();
   if (!cdTimer && Date.now() < targetMs) {
     cdTimer = setInterval(renderCountdown, 1000);
-  }
-  if (activeIdx === 0 && !santaState.active && !santaState.done) {
-    triggerSantaOnce();
   }
   scheduleNextSlide();
   startAnim();
