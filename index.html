@@ -56,7 +56,7 @@
     <h1><span>Memar</span> Player</h1>
     <p class="sub" id="t-sub">موزیک‌پلیر هوشمند معمار با دستیار صوتی آناهیتا، اکولایزر حرفه‌ای و اشتراک‌گذاری مستقیم.</p>
     <a class="btn" id="t-btn" href="https://github.com/mohamadkaramiyazdi1365-png/memarplayer-live/releases/latest/download/app-release.apk">دانلود مستقیم نسخه اندروید</a>
-    <div class="meta" id="t-meta">نسخه ۱۰.۲۶.۷۹ • طراحی و توسعه: محمد کرمی</div>
+    <div class="meta" id="t-meta">نسخه ۱۰.۲۶.۹۱ • طراحی و توسعه: محمد کرمی</div>
   </main>
   <script>
   (function(){
@@ -67,28 +67,28 @@
         title:"Memar Player — موزیک‌پلیر هوشمند معمار",
         sub:"موزیک‌پلیر هوشمند معمار با دستیار صوتی آناهیتا، اکولایزر حرفه‌ای و اشتراک‌گذاری مستقیم.",
         btn:"دانلود مستقیم نسخه اندروید",
-        meta:"نسخه ۱۰.۲۶.۷۹ • طراحی و توسعه: محمد کرمی"
+        meta:"نسخه ۱۰.۲۶.۹۱ • طراحی و توسعه: محمد کرمی"
       },
       en:{
         dir:"ltr",
         title:"Memar Player — Smart Music Player",
         sub:"Memar Player with Anahita AI Voice DJ, pro equalizer, and instant sharing.",
         btn:"Direct Download for Android (APK)",
-        meta:"Version 10.26.79 • Design & Development: Mohammad Karami"
+        meta:"Version 10.26.91 • Design & Development: Mohammad Karami"
       },
       ar:{
         dir:"rtl",
         title:"Memar Player — مشغل الموسيقى الذكي",
         sub:"معمار بلاير مع المساعد الصوتي آناهيتا، معادل صوت احترافي ومشاركة مباشرة.",
         btn:"تحميل مباشر لنظام أندرويد (APK)",
-        meta:"الإصدار 10.26.79 • تصميم وتطوير: محمد كرمي"
+        meta:"الإصدار 10.26.91 • تصميم وتطوير: محمد كرمي"
       },
       de:{
         dir:"ltr",
         title:"Memar Player — Intelligenter Musikplayer",
         sub:"Memar Player mit Anahita KI-Voice-DJ, Pro-Equalizer und direktem Teilen.",
         btn:"Direkter Download für Android (APK)",
-        meta:"Version 10.26.79 • Design & Entwicklung: Mohammad Karami"
+        meta:"Version 10.26.91 • Design & Entwicklung: Mohammad Karami"
       }
     };
     var KEY="memar_live_lang";
@@ -116,6 +116,15 @@
     var btnEl=document.getElementById("t-btn");
     var metaEl=document.getElementById("t-meta");
     var btns=document.querySelectorAll(".lang-btn");
+    var liveVer="10.26.91";
+    function toFaDigits(s){
+      var d="۰۱۲۳۴۵۶۷۸۹";
+      return String(s).replace(/[0-9]/g,function(ch){return d[ch];});
+    }
+    function formatMeta(lang,base){
+      var v=lang==="fa"?toFaDigits(liveVer):liveVer;
+      return String(base).replace(/[0-9۰-۹]+(?:\.[0-9۰-۹]+)+/,v);
+    }
     function apply(lang,save){
       var c=COPY[lang]||COPY.fa;
       document.documentElement.lang=lang;
@@ -123,7 +132,7 @@
       document.title=c.title;
       if(subEl)subEl.textContent=c.sub;
       if(btnEl)btnEl.textContent=c.btn;
-      if(metaEl)metaEl.textContent=c.meta;
+      if(metaEl)metaEl.textContent=formatMeta(lang,c.meta);
       for(var i=0;i<btns.length;i++){
         var active=btns[i].getAttribute("data-lang")===lang;
         btns[i].classList.toggle("active",active);
@@ -143,6 +152,21 @@
       });
     }
     apply(detect(),false);
+    try{
+      if(typeof fetch==="function"){
+        fetch("./version.json?t="+Date.now(),{cache:"no-store"})
+          .then(function(r){return r&&r.ok?r.json():null;})
+          .then(function(d){
+            if(d&&d.versionName&&/^[0-9]+(?:\.[0-9]+)+$/.test(String(d.versionName).trim())){
+              liveVer=String(d.versionName).trim();
+              var cur=document.documentElement.lang||"fa";
+              var c=COPY[cur]||COPY.fa;
+              if(metaEl)metaEl.textContent=formatMeta(cur,c.meta);
+            }
+          })
+          .catch(function(){});
+      }
+    }catch(_){}
   })();
   </script>
 </body>
