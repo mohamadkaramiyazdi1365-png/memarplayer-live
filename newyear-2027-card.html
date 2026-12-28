@@ -56,7 +56,10 @@ html[dir="ltr"] .slide{direction:ltr;text-align:left}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:1px}
 .chip{font-size:8.5px;font-weight:600;color:#e2e8f0;background:rgba(255,255,255,.08);border:1px solid rgba(245,184,46,.28);padding:2px 6.5px;border-radius:6px;white-space:nowrap}
 /* Slide 4 CTA pill */
-.cta-pill{display:inline-flex;align-items:center;gap:5px;margin-top:2px;padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,#f5b82e 0%,#eab308 100%);color:#0f172a;font-size:9.3px;font-weight:800;line-height:1.2;box-shadow:0 2px 10px rgba(245,184,46,.38);width:fit-content;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto;cursor:pointer;border:0}
+.cta-pill{display:inline-flex;align-items:center;justify-content:center;gap:5px;margin-top:2px;padding:6px 11px;border-radius:999px;background:linear-gradient(90deg,#f5b82e 0%,#eab308 100%);color:#0f172a;font-size:clamp(9.5px,2.5vw,11.5px);font-weight:800;line-height:1.2;box-shadow:0 2px 10px rgba(245,184,46,.38);width:fit-content;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto;cursor:pointer;border:0}
+.cta-pill-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.bidi-wrap{white-space:nowrap}
+.bidi-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .cta-pill:active{transform:scale(.97)}
 /* Footer dots + progress bar */
 .footer{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;padding-top:2px;pointer-events:auto}
@@ -70,7 +73,7 @@ html[dir="rtl"] .progress-bar{transform-origin:right center;margin-left:auto}
 .slide.glass-layout{max-width:82%}
 .deco-orb{width:64px;height:64px;font-size:20px;opacity:.75}
 .s-title{font-size:12.5px}
-.cta-pill{font-size:8.6px;padding:3.5px 8.5px}
+.cta-pill{font-size:9px;padding:5px 9px}
 }
 @media (prefers-reduced-motion:reduce){
 .slide,.dot,.bg-layer,.slide-bg,.fx-canvas{transition:none!important}
@@ -131,7 +134,7 @@ var DATA = {
       { kind: "hero", title: "Happy New Year 2027 ✨", sub: "لحظه‌های گرم و پرموسیقی با معمار پلیر" },
       { kind: "glass", badge: "انتشار v10.26.91 · Media3", title: "موتور صوتی حرفه‌ای و پایدار", sub: "پخش پس‌زمینه و گالری بی‌وقفه، اعلان طلایی یکپارچه، اکولایزر و اشتراک‌گذاری بومی", chips: ["Media3", "اکولایزر بومی", "اعلان طلایی"] },
       { kind: "glass", badge: "آناهیتا · میکس هوشمند", title: "دستیار صوتی و استودیو دی‌جی آفلاین", sub: "انتخاب هوشمند آهنگ با صدای شما و میکس اختصاصی جاده بدون نیاز به اینترنت", chips: ["دستیار آناهیتا", "میکس جاده", "دی‌جی آفلاین"] },
-      { kind: "cta", badge: "همکاری و تبلیغات", title: "معماری دیجیتال و طراحی اپلیکیشن", sub: "از ایده تا محصول و دیده‌شدن برند شما · @mohammadkarami.art", cta: "تبلیغ اختصاصی و ۴زبانه در صفحه اصلی معمارپلیر · پیام بده" }
+      { kind: "cta", badge: "همکاری و تبلیغات", title: "معماری دیجیتال و طراحی اپلیکیشن", sub: "از ایده تا محصول و دیده‌شدن برند شما · @mohammadkarami.art", cta: "تبلیغ ۴زبانه در صفحه اصلی · پیام بده" }
     ]
   },
   en: {
@@ -141,7 +144,7 @@ var DATA = {
       { kind: "hero", title: "Happy New Year 2027 ✨", sub: "Warm winter moments, curated by Memar Player" },
       { kind: "glass", badge: "Release v10.26.91 · Media3", title: "Pro Audio Engine Upgrade", sub: "Rock-solid Gallery & background playback, single gold notification, native EQ & multi-share", chips: ["Media3", "Native EQ", "Gold Notification"] },
       { kind: "glass", badge: "Anahita · Smart Remix", title: "AI Voice Assistant & Offline DJ Studio", sub: "Pick tracks naturally by voice and enjoy seamless offline Road Mix playlists", chips: ["Anahita AI", "Road Mix", "Offline DJ"] },
-      { kind: "cta", badge: "Contact & Sponsorship", title: "Digital Architecture & App Design", sub: "From idea to product and brand visibility · @mohammadkarami.art", cta: "Custom 4-language banner on MemarPlayer home · Message us" }
+      { kind: "cta", badge: "Contact & Sponsorship", title: "Digital Architecture & App Design", sub: "From idea to product and brand visibility · @mohammadkarami.art", cta: "4-language home banner · Message us" }
     ]
   },
   ar: {
@@ -151,7 +154,7 @@ var DATA = {
       { kind: "hero", title: "Happy New Year 2027 ✨", sub: "لحظات شتوية دافئة مع معمار بلاير" },
       { kind: "glass", badge: "إصدار v10.26.91 · Media3", title: "محرك صوتي احترافي ومستقر", sub: "تشغيل مستقر بالخلفية والمعرض، إشعار ذهبي موحد، معادل صوت ومشاركة أصلية", chips: ["Media3", "معادل صوت", "إشعار ذهبي"] },
       { kind: "glass", badge: "آناهيتا · ريمكس ذكي", title: "مساعد صوتي واستوديو دي جي دون نت", sub: "اختر أغانيك بصوتك واستمتع بريمكس الطريق الذكي دون اتصال بالإنترنت", chips: ["آناهيتا AI", "ميكس الطريق", "دي جي أوفلاين"] },
-      { kind: "cta", badge: "التعاون والإعلانات", title: "العمارة الرقمية وتصميم التطبيقات", sub: "من الفكرة إلى المنتج وإبراز علامتك · @mohammadkarami.art", cta: "إعلان مخصص بـ ٤ لغات في الرئيسية · راسلنا" }
+      { kind: "cta", badge: "التعاون والإعلانات", title: "العمارة الرقمية وتصميم التطبيقات", sub: "من الفكرة إلى المنتج وإبراز علامتك · @mohammadkarami.art", cta: "إعلان بـ ٤ لغات في الرئيسية · راسلنا" }
     ]
   },
   de: {
@@ -161,7 +164,7 @@ var DATA = {
       { kind: "hero", title: "Happy New Year 2027 ✨", sub: "Warme Wintermomente mit Memar Player" },
       { kind: "glass", badge: "Release v10.26.91 · Media3", title: "Stabile Pro-Audio-Engine", sub: "Zuverlässige Hintergrund- & Galeriewiedergabe, goldene Benachrichtigung & nativer EQ", chips: ["Media3", "Nativer EQ", "Multi-Share"] },
       { kind: "glass", badge: "Anahita · Smart Remix", title: "KI-Sprachassistent & Offline-DJ-Studio", sub: "Titel per Stimme wählen und nahtlosen Offline-Road-Mix unterwegs genießen", chips: ["Anahita KI", "Road Mix", "Offline-DJ"] },
-      { kind: "cta", badge: "Kontakt & Werbung", title: "Digitale Architektur & App-Design", sub: "Von der Idee zum Produkt & Markenpräsenz · @mohammadkarami.art", cta: "4-sprachige Werbung im MemarPlayer-Home · Schreib uns" }
+      { kind: "cta", badge: "Kontakt & Werbung", title: "Digitale Architektur & App-Design", sub: "Von der Idee zum Produkt & Markenpräsenz · @mohammadkarami.art", cta: "4-sprachiges Home-Banner · Schreib uns" }
     ]
   }
 };
@@ -248,6 +251,30 @@ function el(tag, cls, txt) {
   return n;
 }
 
+function appendRichSub(parent, text) {
+  var re = /(\s*·\s*)?(@[A-Za-z0-9._-]+|https?:\/\/\S+)/g;
+  var last = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+    var bdi = document.createElement("bdi");
+    bdi.dir = "ltr";
+    bdi.className = "bidi-ltr";
+    bdi.textContent = m[2];
+    if (m[1]) {
+      var wrap = document.createElement("span");
+      wrap.className = "bidi-wrap";
+      wrap.appendChild(document.createTextNode(m[1].trim() + "\u00A0"));
+      wrap.appendChild(bdi);
+      parent.appendChild(document.createTextNode(" "));
+      parent.appendChild(wrap);
+    } else {
+      parent.appendChild(bdi);
+    }
+    last = re.lastIndex;
+  }
+  if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+}
+
 function pad(n) { return n < 10 ? "0" + n : String(n); }
 
 function renderCountdown() {
@@ -316,8 +343,11 @@ function buildSlides() {
       b4.appendChild(el("span", "", item.badge));
       s.appendChild(b4);
       s.appendChild(el("div", "s-title gold", item.title));
-      s.appendChild(el("div", "s-sub", item.sub));
-      var cta = el("button", "cta-pill", item.cta);
+      var subEl = el("div", "s-sub");
+      appendRichSub(subEl, item.sub);
+      s.appendChild(subEl);
+      var cta = el("button", "cta-pill");
+      cta.appendChild(el("span", "cta-pill-text", item.cta));
       cta.type = "button";
       cta.addEventListener("click", function (ev) {
         ev.stopPropagation();
