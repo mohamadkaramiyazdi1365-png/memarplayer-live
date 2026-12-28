@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T17:37:56Z",
+  "updatedAt": "2026-12-28T01:06:27Z",
   "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
   "global": {
     "enabled": true,
@@ -13,7 +13,19 @@
     "title": "Happy New Year 2027 ✨",
     "text": "Warm winter moments, curated by Memar Player",
     "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
-    "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/"
+    "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
+    "actions": [
+      {
+        "type": "website",
+        "label": "Download Memar Player",
+        "url": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/"
+      },
+      {
+        "type": "whatsapp",
+        "label": "WhatsApp",
+        "url": "https://wa.me/mohammadkarami.art"
+      }
+    ]
   },
   "locales": {
     "fa": {
@@ -27,7 +39,19 @@
       "title": "Happy New Year 2027 ✨",
       "text": "لحظه‌های گرم و پرموسیقی با معمار پلیر",
       "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/?lang=fa",
-      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/"
+      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
+      "actions": [
+        {
+          "type": "website",
+          "label": "صفحه دانلود معمار پلیر",
+          "url": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/?lang=fa"
+        },
+        {
+          "type": "whatsapp",
+          "label": "واتساپ",
+          "url": "https://wa.me/mohammadkarami.art"
+        }
+      ]
     },
     "en": {
       "enabled": true,
@@ -40,7 +64,19 @@
       "title": "Happy New Year 2027 ✨",
       "text": "Warm winter moments, curated by Memar Player",
       "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/?lang=en",
-      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/"
+      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
+      "actions": [
+        {
+          "type": "website",
+          "label": "Download Memar Player",
+          "url": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/?lang=en"
+        },
+        {
+          "type": "whatsapp",
+          "label": "WhatsApp",
+          "url": "https://wa.me/mohammadkarami.art"
+        }
+      ]
     },
     "ar": {
       "enabled": true,
@@ -53,7 +89,19 @@
       "title": "Happy New Year 2027 ✨",
       "text": "لحظات شتوية دافئة مع معمار بلاير",
       "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/?lang=ar",
-      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/"
+      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
+      "actions": [
+        {
+          "type": "website",
+          "label": "صفحة تحميل معمار بلاير",
+          "url": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/?lang=ar"
+        },
+        {
+          "type": "whatsapp",
+          "label": "واتساب",
+          "url": "https://wa.me/mohammadkarami.art"
+        }
+      ]
     },
     "de": {
       "enabled": true,
@@ -66,7 +114,19 @@
       "title": "Happy New Year 2027 ✨",
       "text": "Warme Wintermomente mit Memar Player",
       "link": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/?lang=de",
-      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/"
+      "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
+      "actions": [
+        {
+          "type": "website",
+          "label": "Memar Player herunterladen",
+          "url": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/?lang=de"
+        },
+        {
+          "type": "whatsapp",
+          "label": "WhatsApp",
+          "url": "https://wa.me/mohammadkarami.art"
+        }
+      ]
     }
   }
 }
