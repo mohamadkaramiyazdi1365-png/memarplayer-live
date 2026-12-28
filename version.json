@@ -1,25 +1,25 @@
 {
-  "versionCode": 6,
-  "versionName": "10.26.79",
+  "versionCode": 17,
+  "versionName": "10.26.91",
   "shareUrl": "https://mohamadkaramiyazdi1365-png.github.io/memarplayer-live/",
-  "apkUrl": "https://github.com/mohamadkaramiyazdi1365-png/memarplayer-live/releases/latest",
+  "apkUrl": "https://github.com/mohamadkaramiyazdi1365-png/memarplayer-live/releases/latest/download/app-release.apk",
   "forceUpdate": false,
   "i18n": {
     "fa": {
-      "title": "نسخه جدید معمار پلیر (۱۰.۲۶.۷۹)",
-      "notes": "نشانگر زنده اتصال شبکه، بازیابی خودکار صدا پس از بازگشت از گالری و برنامه‌های ویدیویی، بازیابی فوری زبان هنگام اجرای اولیه، پنهان‌سازی آیکون پیش‌فرض خاکستری پخش ویدیوی اندروید، و موتور بنر نسخه ۲ (پخش یک‌باره ویدیوی ورودی همراه با بارش برف مداوم، زیرنویس ۴ زبانه، حالت ۴بعدی اختیاری و توقف برای صرفه‌جویی باتری خارج از صفحه خانه)."
+      "title": "نسخه جدید معمار پلیر (۱۰.۲۶.۹۱)",
+      "notes": "مهاجرت کامل به موتور پخش Media3/ExoPlayer، پایداری کامل صدا در گالری و پس‌زمینه، اعلان واحد برندشده با تصویر شش‌ضلعی طلایی، بازیابی خودکار مینی‌پلیر فعال، اکولایزر بومی اندروید، ویژوالایزر کالیبره‌شده dBFS، اشتراک‌گذاری چندگانه بومی با FileProvider و رفع خطاهای ظاهری (UI Overflow)."
     },
     "en": {
-      "title": "Memar Player Update (10.26.79)",
-      "notes": "Instant live network badge, automatic audio recovery after returning from Gallery/video apps, instant cold-start language restore, hidden default Android gray video play icon, and Banner Engine v2 (one-shot entry video with continuous snowfall, 4-language subtitle, optional 4D mode, and battery-saving pause off Home)."
+      "title": "Memar Player Update (10.26.91)",
+      "notes": "Full Media3/ExoPlayer migration, rock-solid Gallery and background playback stability, single branded notification with gold hexagon fallback, active mini-player restore, native Android Equalizer, calibrated dBFS sand/4D visualizer, native multi-share via FileProvider, and UI overflow fixes."
     },
     "ar": {
-      "title": "تحديث معمار بلاير (10.26.79)",
-      "notes": "شارة اتصال الشبكة الفورية المباشرة، استعادة الصوت تلقائياً بعد العودة من المعرض وتطبيقات الفيديو، استعادة اللغة فوراً عند التشغيل الأولي، إخفاء أيقونة تشغيل الفيديو الرمادية الافتراضية في أندرويد، ومحرك البانر الإصدار الثاني (تشغيل الفيديو مرة واحدة مع تساقط ثلوج مستمر، ترجمة بـ 4 لغات، وضع رباعي الأبعاد اختياري وإيقاف مؤقت لتوفير البطارية خارج الصفحة الرئيسية)."
+      "title": "تحديث معمار بلاير (10.26.91)",
+      "notes": "الانتقال الكامل إلى محرك Media3/ExoPlayer، استقرار الصوت في المعرض والخلفية، إشعار موحّد بشعار السداسي الذهبي، استعادة المشغّل المصغّر النشط تلقائياً، معادل صوت أصلي، مرئيات dBFS معايرة، مشاركة متعددة أصلية عبر FileProvider وإصلاحات واجهة المستخدم."
     },
     "de": {
-      "title": "Memar Player Update (10.26.79)",
-      "notes": "Sofortiges Live-Netzwerkabzeichen, automatische Audiowiederherstellung nach Rückkehr aus Galerie- und Video-Apps, sofortige Sprachwiederherstellung beim Kaltstart, ausgeblendetes graues Standard-Videosymbol von Android sowie Banner Engine v2 (einmaliges Einstiegsvideo mit durchgehendem Schneefall, 4-sprachigem Untertitel, optionalem 4D-Modus und energiesparender Pause außerhalb der Startseite)."
+      "title": "Memar Player Update (10.26.91)",
+      "notes": "Vollständige Media3/ExoPlayer-Migration, stabile Galerie- und Hintergrundwiedergabe, einzelne gebrandete Benachrichtigung mit goldenem Sechseck-Fallback, automatische Mini-Player-Wiederherstellung, nativer Android-Equalizer, kalibrierter dBFS-Visualizer, natives Multi-Share via FileProvider und UI-Overflow-Korrekturen."
     }
   }
 }
